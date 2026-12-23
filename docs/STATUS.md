@@ -14,15 +14,19 @@ No code has been written yet.
   - The dashboard's 12-month chart range.
   - How much sample data there is.
 
-- **2026-12-23: Spec written.** `docs/spec.md` sets out the MVP's requirements and design, following the `brand` skill (`.claude/skills/brand/SKILL.md`). It lists 14 concerns at the top, each with a proposed answer.
+- **2026-12-23: Spec written.** `docs/spec.md` sets out the MVP's requirements and design, following the `brand` skill (`.claude/skills/brand/SKILL.md`). It opens with 14 decisions. They started as concerns, and every proposed answer was agreed on the same day.
+- **2026-12-23: Tools installed.** `uv` 0.14.0 was installed with winget, and it installed Python 3.12.16.
+- **2026-12-23: Mockups made.** `docs/mockups/` has three designs of the dashboard and pipeline, each as an HTML file with a screenshot beside it: A Workspace (`a-workspace`), B Midnight rail (`b-midnight-rail`) and C Ledger (`c-ledger`). They share their sample data in `mockup-data.js`.
+- **2026-12-23: Design chosen.** Mockup B's shell and dashboard, with mockup C's pipeline. `docs/mockups/d-chosen.html` combines them, with the feedback applied, and is the reference for the build. `docs/spec.md` records this as decision 15, and its requirements (R-NAV-1, R-PIPE-1, R-PIPE-8, R-DASH-1, R-DASH-3 to R-DASH-5, R-DASH-8) and section 3.5 now match it.
 
 ## Next
 
-- Review the concerns at the top of `docs/spec.md`, especially 4 (stage colors) and 5 (activities linked to both a contact and a deal).
-- Install `uv`. Python 3.12 is needed, and only 3.10 is on this machine.
+- Commit the spec, the mockups and this file.
 - Build the MVP following `docs/spec.md`, using `docs/TECH_STACK.md` and the `brand` skill.
 
 ## How to run
+
+You need Node 24 or later, `uv` (https://docs.astral.sh/uv/) and Google Chrome. `uv` fetches Python 3.12 by itself.
 
 The app hasn't been built yet. Once it is, these commands will work (see `docs/TECH_STACK.md`):
 

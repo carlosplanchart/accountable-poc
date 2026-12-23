@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Accountable mockup D: chosen design (B dashboard, C pipeline)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="mockup-data.js"></script>
+<style>
+  :root {
+    --bg:#F0F4F5; --ink:#073B4C; --muted:#5B7680; --line:#E3EAEC; --mist:#CDD8DB;
+    --sea:#06D6A0; --sea-t:#047A5B; --cer:#118AB2; --cer-t:#0D6E8F; --rasp:#EF476F; --rasp-t:#C62A50;
+    --shadow:0 1px 2px rgba(7,59,76,.05),0 6px 20px rgba(7,59,76,.06);
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { font:14px/1.45 "Instrument Sans",system-ui,sans-serif; color:var(--ink); background:#DCE4E6; }
+  .ax { font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px; }
+  .frame-label { font:600 12px "JetBrains Mono",monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:28px 40px 12px; }
+  .screen { display:flex; width:1600px; min-height:1000px; background:var(--bg); margin:0 40px 40px; border-radius:18px; overflow:hidden; box-shadow:0 8px 40px rgba(7,59,76,.12); }
+
+  /* Rail (B) */
+  .rail { width:96px; background:#073B4C; display:flex; flex-direction:column; align-items:center; padding:22px 0; gap:8px; flex:none; }
+  .mark { width:40px; height:40px; border-radius:12px; background:var(--sea); color:var(--ink); display:grid; place-items:center; font-weight:700; font-size:18px; margin-bottom:22px; }
+  .ri { width:80px; padding:9px 0 7px; border-radius:12px; color:var(--mist); display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10.5px; font-weight:500; }
+  .ri.on { background:rgba(6,214,160,.18); color:#5BF0C6; }
+
+  .main { flex:1; padding:32px 40px 36px; min-width:0; }
+  .hello { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:26px; }
+  .eyebrow { font-size:13px; font-weight:600; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+  .hello h1 { font:400 44px/1.1 "Instrument Serif",serif; margin-top:6px; letter-spacing:-.01em; }
+  .hello h1 em { color:var(--sea-t); }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--sea); color:var(--ink); font-weight:600; padding:11px 18px; border-radius:12px; }
+  .panel { background:#fff; border-radius:18px; box-shadow:var(--shadow); padding:24px; }
+  h2 { font-size:16px; font-weight:600; }
+  .note { font-size:12.5px; color:var(--muted); }
+
+  .hero { display:grid; grid-template-columns:300px 1fr; padding:0; overflow:hidden; margin-bottom:24px; }
+  .figs { background:rgba(6,214,160,.10); padding:26px 28px; display:flex; flex-direction:column; gap:22px; }
+  .fig .l { font-size:13px; color:var(--muted); font-weight:500; }
+  .fig .v { font:600 30px/1.15 "JetBrains Mono",monospace; letter-spacing:-.03em; margin-top:4px; }
+  .fig .v.big { font-size:40px; }
+  .fig .d { font-size:12.5px; font-weight:600; color:var(--sea-t); margin-top:4px; }
+  .hero .chart { padding:26px 28px 18px; }
+  .hero .chart .head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+
+  .g3 { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:24px; margin-bottom:24px; }
+  .funnel-row { display:grid; grid-template-columns:1fr 150px; align-items:center; }
+  .flabels { display:flex; flex-direction:column; justify-content:space-around; height:250px; }
+  .flabels div { display:flex; flex-direction:column; }
+  .flabels b { font:600 14px "JetBrains Mono",monospace; }
+  .flabels span { font-size:12px; color:var(--muted); }
+  .legend { display:flex; gap:14px; font-size:12px; color:var(--muted); font-weight:500; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  .stagebars { display:flex; flex-direction:column; gap:14px; margin-top:16px; }
+  .sb .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; }
+  .sb .top b { font:500 13px "JetBrains Mono",monospace; }
+  .track { height:10px; border-radius:5px; background:var(--bg); overflow:hidden; }
+  .track div { height:100%; border-radius:5px; }
+
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .fu { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+  .fuc { border-radius:14px; padding:12px 14px; background:var(--bg); display:flex; gap:10px; }
+  .fuc.over { background:rgba(239,71,111,.08); }
+  .fuc .box { width:18px; height:18px; border-radius:6px; background:#fff; box-shadow:inset 0 0 0 1.6px #B7C6CB; flex:none; margin-top:1px; }
+  .fuc .t { font-weight:600; }
+  .fuc .m { font-size:12px; color:var(--cer-t); font-weight:500; }
+  .fuc .when { font:600 12px "JetBrains Mono",monospace; margin-top:4px; color:var(--cer-t); }
+  .fuc.over .when { color:var(--rasp-t); }
+  .feed { margin-top:12px; }
+  .fe { display:grid; grid-template-columns:28px 1fr auto; gap:12px; padding:10px 0; align-items:center; }
+  .fe + .fe { box-shadow:0 -1px 0 var(--line); }
+  .fe .ic { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; }
+  .fe .t { font-weight:500; }
+  .fe .t a { color:var(--cer-t); }
+  .fe .w { font-size:12px; color:var(--muted); white-space:nowrap; }
+
+  /* Pipeline (C) */
+  .phead { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px; }
+  .phead h1 { font-size:34px; font-weight:600; letter-spacing:-.02em; margin-top:4px; }
+  .quote { font:italic 400 19px "Instrument Serif",serif; color:var(--muted); margin-top:2px; }
+  .ptot { display:flex; gap:28px; align-items:flex-end; }
+  .ptot .l { font-size:12px; color:var(--muted); font-weight:500; }
+  .ptot .v { font:600 26px "JetBrains Mono",monospace; letter-spacing:-.02em; }
+  .filters { display:flex; gap:8px; margin-bottom:16px; }
+  .filters span { background:#fff; padding:7px 12px; border-radius:10px; box-shadow:var(--shadow); font-weight:500; color:var(--muted); font-size:13px; }
+  .filters span.on { color:var(--ink); font-weight:600; }
+  .heads { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-bottom:14px; }
+  .chev { padding:12px 14px 12px 28px; clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
+  .chev:first-child { clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); padding-left:16px; border-radius:12px 0 0 12px; }
+  .chev .row1 { display:flex; justify-content:space-between; align-items:center; }
+  .chev .cnt { font:600 12px "JetBrains Mono",monospace; background:rgba(255,255,255,.6); color:var(--ink); padding:1px 8px; border-radius:999px; margin-right:12px; }
+  .chev .f { font:500 12px "JetBrains Mono",monospace; margin-top:4px; white-space:nowrap; }
+  .cols { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; align-items:start; }
+  .card { background:#fff; border-radius:12px; padding:13px 14px; box-shadow:var(--shadow); margin-bottom:10px; position:relative; }
+  .card .v { font:600 20px "JetBrains Mono",monospace; letter-spacing:-.02em; }
+  .card .e { font:500 11.5px "JetBrains Mono",monospace; color:var(--muted); margin-bottom:8px; }
+  .card .dn { font-weight:600; }
+  .card .org { font-size:12.5px; color:var(--muted); }
+  .card .b { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px; color:var(--muted); }
+  .card .who { display:flex; gap:6px; align-items:center; }
+  .ini { width:22px; height:22px; border-radius:50%; background:var(--bg); display:grid; place-items:center; font-size:10px; font-weight:700; color:var(--ink); }
+  .card.late { background:#FFF3F6; }
+  .card.late .date { color:var(--rasp-t); font-weight:600; }
+  .lt { position:absolute; top:12px; right:12px; background:var(--rasp); color:#fff; font-weight:700; font-size:11px; padding:2px 8px; border-radius:999px; }
+  .card.closed { background:rgba(255,255,255,.65); box-shadow:none; }
+  .card.closed .v { font-size:16px; }
+  .card.drag { transform:rotate(-1.5deg); box-shadow:0 18px 36px rgba(7,59,76,.2); }
+  .slot { height:4px; border-radius:2px; background:var(--cer); margin:-3px 4px 9px; }
+  .add { display:flex; gap:6px; align-items:center; justify-content:center; padding:9px; border-radius:10px; color:var(--muted); font-weight:500; background:rgba(7,59,76,.04); }
+</style>
+</head>
+<body>
+<div class="frame-label">D · Chosen design — Dashboard (from B)</div>
+<div class="screen" id="dash"></div>
+<div class="frame-label">D · Chosen design — Pipeline (from C)</div>
+<div class="screen" id="pipe"></div>
+
+<script>
+const rail = (active) => `<nav class="rail"><div class="mark">A</div>
+  ${[["dashboard","Dashboard"],["orgs","Organizations"],["contacts","Contacts"],["deals","Deals"],["pipeline","Pipeline"]]
+   .map(([k,l]) => `<div class="ri ${k===active?"on":""}">${icon(k,20)}${l}</div>`).join("")}</nav>`;
+
+// Heading fills per spec 3.5 (stage colors table)
+const HEAD = { new:["#0D6E8F","#fff"], qualified:["#FFC145","#073B4C"], proposal:["#F78C6B","#073B4C"], negotiation:["#047A5B","#fff"], won:["#06D6A0","#073B4C"], lost:["#5B7680","#fff"] };
+
+function funnelSvg(w, h) {
+  const n = FUNNEL.length, gap = 6, sh = (h - gap * (n - 1)) / n, max = FUNNEL[0].value;
+  const wd = (v) => Math.max(40, (w * v) / max);
+  let out = "";
+  FUNNEL.forEach((f, i) => {
+    const top = wd(f.value), bot = i < n - 1 ? wd(FUNNEL[i + 1].value) : top * 0.8;
+    const y = i * (sh + gap), cx = w / 2, [bg, fg] = HEAD[f.stage.key];
+    out += `<path d="M${cx - top / 2},${y} L${cx + top / 2},${y} L${cx + bot / 2},${y + sh} L${cx - bot / 2},${y + sh} Z" fill="${bg}"/>`;
+    out += `<text x="${cx}" y="${y + sh / 2 + 5}" text-anchor="middle" font-family="Instrument Sans" font-weight="600" font-size="13" fill="${fg}">${f.stage.name}</text>`;
+  });
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${out}</svg>`;
+}
+
+const change = Math.round((FIG.wonThisMonth / FIG.wonLastMonth - 1) * 100);
+const fico = { stage:["stage","rgba(6,214,160,.18)","#047A5B"], call:["call","rgba(17,138,178,.12)","#0D6E8F"], email:["email","rgba(247,140,107,.18)","#B8492A"], note:["note","rgba(255,193,69,.24)","#8A5D00"] };
+
+document.getElementById("dash").innerHTML = rail("dashboard") + `
+<main class="main">
+  <div class="hello">
+    <div><div class="eyebrow">Wednesday, 23 December 2026</div><h1>Good afternoon. December is your <em>best month</em> of the last 12.</h1></div>
+    <div class="btn">${icon("plus",16,2.2)} Add deal</div>
+  </div>
+
+  <section class="panel hero">
+    <div class="figs">
+      <div class="fig"><div class="l">Revenue won in December</div><div class="v big">${usd(FIG.wonThisMonth)}</div><div class="d">▲ ${change}% on November</div></div>
+      <div class="fig"><div class="l">Open pipeline · ${FIG.openCount} deals</div><div class="v">${usd(FIG.openValue)}</div></div>
+      <div class="fig"><div class="l">Expected revenue</div><div class="v">${usd(FIG.expected)}</div></div>
+      <div class="fig"><div class="l">Win rate, last 12 months</div><div class="v">${Math.round(FIG.winRate*100)}%</div></div>
+    </div>
+    <div class="chart">
+      <div class="head"><h2>Revenue won by month</h2><span class="note">${usd(FIG.wonYear)} won from January to December 2026</span></div>
+      ${lineChart({ w:1060, h:330, data:MONTHS.map(m=>({l:m.m,v:m.rev})), color:"#05A57C", ticks:3 })}
+    </div>
+  </section>
+
+  <div class="g3">
+    <section class="panel"><h2>Sales funnel</h2><div class="note">Value that reached each stage, open and won</div>
+      <div class="funnel-row" style="margin-top:14px">${funnelSvg(330, 250)}
+        <div class="flabels">${FUNNEL.map(f => `<div><b>${usd(f.value)}</b><span>${f.count} deals</span></div>`).join("")}</div></div>
+    </section>
+    <section class="panel"><div style="display:flex;justify-content:space-between"><h2>Deals won and lost</h2><span class="legend"><span><i style="background:#06D6A0"></i>Won</span><span><i style="background:#118AB2"></i>Lost</span></span></div>
+      <div class="note">Number of deals by close month</div>
+      <div style="margin-top:18px">${barChart({ w:400, h:240, data:MONTHS.map(m=>({l:m.m[0],won:m.won,lost:m.lost})), series:[{key:"won",color:"#06D6A0"},{key:"lost",color:"#118AB2"}], radius:6 })}</div>
+    </section>
+    <section class="panel"><h2>Open pipeline by stage</h2><div class="note">${usd(FIG.openValue)} across ${FIG.openCount} deals</div>
+      <div class="stagebars">${OPEN.map(k => { const s=stageOf(k), t=STAGE_TOTALS[k]; return `
+        <div class="sb"><div class="top"><span>${s.name} · ${t.count}</span><b>${usd(t.value)}</b></div>
+          <div class="track"><div style="width:${(t.value/281000*100).toFixed(1)}%;background:${s.color}"></div></div></div>`; }).join("")}
+      </div>
+    </section>
+  </div>
+
+  <div class="g2">
+    <section class="panel"><div style="display:flex;justify-content:space-between"><h2>Follow-ups</h2><span class="note">3 overdue · 3 in the next 14 days</span></div>
+      <div class="fu">${FOLLOW_UPS.map(f => `
+        <div class="fuc ${f.overdue?"over":""}"><div class="box"></div><div><div class="t">${f.text}</div><div class="m">${f.rel}</div>
+          <div class="when">${f.overdue?"Overdue · ":""}${f.date===TODAY?"Today":fmtShort(f.date)}</div></div></div>`).join("")}</div>
+    </section>
+    <section class="panel"><h2>Recent activity</h2>
+      <div class="feed">${RECENT.map(r => { const [ic,bg,fg]=fico[r.type]; return `
+        <div class="fe"><div class="ic" style="background:${bg};color:${fg}">${icon(ic,14,2)}</div><div class="t">${r.text} · <a>${r.rel}</a></div><div class="w">${r.when}</div></div>`; }).join("")}</div>
+    </section>
+  </div>
+</main>`;
+
+// ---------- Pipeline (from C) ----------
+const card = (d, cls = "") => `
+  <div class="card ${d.late?"late":""} ${cls}">
+    ${d.late?'<span class="lt">Late</span>':""}
+    <div class="v">${usd(d.value)}</div>
+    <div class="e">${d.prob}% · ${usd(d.expected)} expected</div>
+    <div class="dn">${d.name}</div><div class="org">${d.org}</div>
+    <div class="b"><span class="date">${fmtDate(d.close)}</span>${d.contact?`<span class="who"><span class="ini">${initials(d.contact)}</span>${d.contact.split(" ")[0]}</span>`:'<span>No contact</span>'}</div>
+  </div>`;
+
+document.getElementById("pipe").innerHTML = rail("pipeline") + `
+<main class="main">
+  <div class="phead">
+    <div><div class="eyebrow">Sales</div><h1>Pipeline</h1><div class="quote">Drag a card to move a deal on. Figures update as you drop it.</div></div>
+    <div class="ptot">
+      <div><div class="l">Open pipeline · ${FIG.openCount} deals</div><div class="v">${usd(FIG.openValue)}</div></div>
+      <div><div class="l">Expected revenue</div><div class="v" style="color:var(--sea-t)">${usd(FIG.expected)}</div></div>
+      <div class="btn">${icon("plus",16,2.2)} Add deal</div>
+    </div>
+  </div>
+  <div class="filters"><span class="on">All deals</span><span>Late only · 3</span><span>Closing this month</span></div>
+  <div class="heads">${STAGES.map(s=>{ const t=STAGE_TOTALS[s.key], [bg,fg]=HEAD[s.key]; return `
+    <div class="chev" style="background:${bg};color:${fg}">
+      <div class="row1"><b>${s.name}</b><span class="cnt">${t.count}</span></div>
+      <div class="f">${usdShort(t.value)} · ${usdShort(t.expected)} expected</div></div>`; }).join("")}</div>
+  <div class="cols">${STAGES.map(s=>{ const closed=!OPEN.includes(s.key); const deals=DEALS.filter(d=>d.stage===s.key);
+    return `<div>${deals.map((d,i)=>{
+        if (s.key==="negotiation"&&i===2) return `<div class="slot"></div>`+card(d);
+        return card(d, (closed?"closed ":"")+(s.key==="qualified"&&i===0?"drag":""));
+      }).join("")}<div class="add">${icon("plus",14,2)} Add deal</div></div>`; }).join("")}</div>
+</main>`;
+</script>
+</body>
+</html>
