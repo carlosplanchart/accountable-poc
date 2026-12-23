@@ -14,9 +14,13 @@ No code has been written yet.
   - The dashboard's 12-month chart range.
   - How much sample data there is.
 
+- **2026-12-23: Spec written.** `docs/spec.md` sets out the MVP's requirements and design, following the `brand` skill (`.claude/skills/brand/SKILL.md`). It lists 14 concerns at the top, each with a proposed answer.
+
 ## Next
 
-- Plan and build the MVP described in `docs/intent.md`, using `docs/TECH_STACK.md` and `docs/BRAND.md`.
+- Review the concerns at the top of `docs/spec.md`, especially 4 (stage colors) and 5 (activities linked to both a contact and a deal).
+- Install `uv`. Python 3.12 is needed, and only 3.10 is on this machine.
+- Build the MVP following `docs/spec.md`, using `docs/TECH_STACK.md` and the `brand` skill.
 
 ## How to run
 
