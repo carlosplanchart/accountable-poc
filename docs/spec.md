@@ -326,7 +326,7 @@ The design follows the brand skill. The brand takes priority over general design
 | Token | Value | Use |
 |---|---|---|
 | `--bg` | `#F0F4F5` | Page background |
-| `--panel` | `#FFFFFF` | Panels, cards, tables and dialogs: rounded 14 px, no outline, a soft shadow `0 1px 2px rgba(7,59,76,.06), 0 4px 16px rgba(7,59,76,.06)` |
+| `--panel` | `#FFFFFF` | Panels, cards, tables and dialogs: rounded 14 px, no outline, a soft shadow `0 1px 2px rgba(7,59,76,.05), 0 6px 20px rgba(7,59,76,.06)` |
 | `--ink` | `#073B4C` Midnight | Body text and headings (10.9:1 on `--bg`) |
 | `--ink-muted` | `#5B7680` | Secondary text (4.8:1 on white) |
 | `--rail` | `#073B4C` Midnight | The navigation rail. Its text is Sea Mist `#CDD8DB`, and the current section is a Sea Green tint with `#5BF0C6` text. |
@@ -353,7 +353,7 @@ Chart series follow the brand's order. Revenue won is Sea Green. Deals won are S
 
 #### Type
 
-- **Body and headings:** Instrument Sans, in 14 px, 16 px, 20 px, 28 px and 40 px for page titles and dashboard figures.
+- **Body and headings:** Instrument Sans, in 14 px and 16 px, with 34 px page titles. Dashboard figures are 30 px, and the first is 40 px.
 - **Numbers:** all amounts, percentages, dates in tables and IDs are set in JetBrains Mono, with tabular figures and right alignment in tables.
 - **Accent:** Instrument Serif is used sparingly: for the dashboard greeting, at 44 px (R-DASH-8); in italics at 19 px for the line under the pipeline's title; and for the empty-state messages.
 

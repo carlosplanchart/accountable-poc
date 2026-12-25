@@ -105,7 +105,7 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 11px 18px;
   border-radius: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -162,8 +162,7 @@ ul {
   color: var(--ink-muted);
 }
 .chip[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
+  color: var(--ink);
   font-weight: 600;
 }
 .chips {

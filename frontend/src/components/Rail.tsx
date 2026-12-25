@@ -1,13 +1,14 @@
-import { Building2, CircleDollarSign, LayoutDashboard, SquareKanban, Users } from "lucide-react";
+import { DollarSign, LayoutDashboard, Users } from "lucide-react";
 import { NavLink } from "react-router";
+import { OrganizationsIcon, PipelineIcon } from "./icons";
 import styles from "./Rail.module.css";
 
 const SECTIONS = [
   { to: "/", name: "Dashboard", Icon: LayoutDashboard },
-  { to: "/organizations", name: "Organizations", Icon: Building2 },
+  { to: "/organizations", name: "Organizations", Icon: OrganizationsIcon },
   { to: "/contacts", name: "Contacts", Icon: Users },
-  { to: "/deals", name: "Deals", Icon: CircleDollarSign },
-  { to: "/pipeline", name: "Pipeline", Icon: SquareKanban },
+  { to: "/deals", name: "Deals", Icon: DollarSign },
+  { to: "/pipeline", name: "Pipeline", Icon: PipelineIcon },
 ];
 
 export function Rail() {

@@ -42,7 +42,7 @@
 }
 .figure {
   margin-top: 4px;
-  font: 600 28px/1.15 var(--mono);
+  font: 600 30px/1.15 var(--mono);
   letter-spacing: -0.03em;
 }
 .big {
@@ -60,17 +60,17 @@
 .revenue {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
-  padding: 26px 28px 18px;
+  padding: 26px 28px 24px;
 }
 .revenueChart {
   flex: 1;
-  min-height: 310px;
+  min-height: 330px;
 }
 .barChart {
-  height: 250px;
-  margin-top: 14px;
+  height: 240px;
+  margin-top: 18px;
 }
 .tooltip {
   padding: 8px 12px;
@@ -118,14 +118,14 @@
 
 .funnel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
+  grid-template-columns: minmax(0, 330px) auto;
+  justify-content: start;
   margin-top: 14px;
 }
 .funnel svg {
   display: block;
   width: 100%;
-  max-height: 270px;
+  max-height: 250px;
 }
 .funnel text {
   font: 600 13px var(--sans);
@@ -149,8 +149,8 @@
 
 .stages {
   display: grid;
-  gap: 18px;
-  margin-top: 18px;
+  gap: 14px;
+  margin-top: 16px;
 }
 .stages li > div:first-child {
   display: flex;
@@ -198,6 +198,8 @@
   overflow-wrap: anywhere;
 }
 .followUps a {
+  display: block;
+  width: fit-content;
   font-size: 12px;
   font-weight: 500;
 }
@@ -207,7 +209,7 @@
   width: 18px;
   height: 18px;
   margin-top: 1px;
-  border: 1.6px solid #8fa5ac;
+  border: 1.6px solid #b7c6cb;
   border-radius: 6px;
   background: #fff;
   cursor: pointer;
@@ -218,7 +220,7 @@
 }
 .due {
   margin-top: 4px;
-  font: 600 12px/1.45 var(--mono);
+  font: 600 12px var(--mono);
   color: var(--cerulean-text);
 }
 .overdue .due {
@@ -226,7 +228,7 @@
 }
 
 .recent {
-  margin-top: 8px;
+  margin-top: 12px;
 }
 .recent li {
   display: grid;
@@ -237,7 +239,7 @@
   font-weight: 500;
 }
 .recent li + li {
-  border-top: 1px solid var(--line);
+  box-shadow: 0 -1px 0 var(--line);
 }
 .recent time {
   font-size: 12px;

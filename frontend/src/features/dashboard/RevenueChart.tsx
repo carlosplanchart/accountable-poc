@@ -1,4 +1,4 @@
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, CartesianGrid, Dot, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { DashboardData } from "../../api/client";
 import { usd, usdShort } from "../../lib/money";
 import { AXIS, ChartTooltip } from "./ChartTooltip";
@@ -25,7 +25,7 @@ export function RevenueChart({ monthly, total }: { monthly: Month[]; total: numb
         aria-label={monthly.map((m) => `${monthShort(m.month)} ${usd(m.won_revenue)}`).join(", ")}
       >
         <ResponsiveContainer>
-          <AreaChart data={monthly} margin={{ top: 12, right: 14, bottom: 0, left: 0 }}>
+          <AreaChart data={monthly} margin={{ top: 16, right: 20, bottom: 0, left: 0 }}>
             <defs>
               <linearGradient id="revenue-fill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="var(--stage-negotiation)" stopOpacity={0.28} />
@@ -33,8 +33,8 @@ export function RevenueChart({ monthly, total }: { monthly: Month[]; total: numb
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} stroke="var(--line)" />
-            <XAxis dataKey="month" tickFormatter={monthShort} interval={0} tickMargin={10} {...AXIS} />
-            <YAxis tickFormatter={usdShort} width={56} tickCount={4} {...AXIS} />
+            <XAxis dataKey="month" tickFormatter={monthShort} interval={0} height={28} tickMargin={6} {...AXIS} />
+            <YAxis tickFormatter={usdShort} width={56} tickMargin={4} tickCount={4} {...AXIS} />
             <Tooltip
               cursor={{ stroke: "var(--mist)" }}
               content={({ active, payload }) => {
@@ -48,9 +48,22 @@ export function RevenueChart({ monthly, total }: { monthly: Month[]; total: numb
               dataKey="won_revenue"
               type="linear"
               stroke="var(--stage-negotiation)"
-              strokeWidth={2.5}
+              strokeWidth={2.6}
+              strokeLinejoin="round"
               fill="url(#revenue-fill)"
-              dot={{ r: 3.5, fill: "#fff", fillOpacity: 1, strokeWidth: 2 }}
+              fillOpacity={1}
+              // This month's dot is larger
+              dot={({ cx, cy, index }) => (
+                <Dot
+                  key={index}
+                  cx={cx}
+                  cy={cy}
+                  r={index === monthly.length - 1 ? 5 : 3.2}
+                  fill="#fff"
+                  stroke="var(--stage-negotiation)"
+                  strokeWidth={2.2}
+                />
+              )}
               activeDot={{ r: 5.5, fill: "#fff", stroke: "var(--stage-negotiation)", strokeWidth: 2.5 }}
               animationDuration={500}
             />

@@ -28,20 +28,21 @@ export function WonLostChart({ monthly }: { monthly: Month[] }) {
         aria-label={monthly.map((m) => `${monthShort(m.month)} ${m.won_count} won, ${m.lost_count} lost`).join("; ")}
       >
         <ResponsiveContainer>
-          <BarChart data={monthly} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} barGap={2} barCategoryGap="18%">
+          <BarChart data={monthly} margin={{ top: 18, right: 7, bottom: 6, left: 0 }} barGap={2} barCategoryGap="13%">
             <CartesianGrid vertical={false} stroke="var(--line)" />
             <XAxis
               dataKey="month"
               tickFormatter={(month: string) => monthShort(month)[0]}
               interval={0}
-              tickMargin={8}
+              height={28}
+              tickMargin={5}
               {...AXIS}
             />
             <YAxis
               allowDecimals={false}
               domain={[0, (most: number) => Math.max(3, most)]}
               tickCount={4}
-              width={24}
+              width={26}
               {...AXIS}
             />
             <Tooltip
@@ -55,12 +56,12 @@ export function WonLostChart({ monthly }: { monthly: Month[] }) {
                 ) : null;
               }}
             />
-            <Bar dataKey="won_count" fill="var(--sea)" maxBarSize={14} radius={[4, 4, 0, 0]} animationDuration={400} />
+            <Bar dataKey="won_count" fill="var(--sea)" maxBarSize={14} radius={6} animationDuration={400} />
             <Bar
               dataKey="lost_count"
               fill="var(--cerulean)"
               maxBarSize={14}
-              radius={[4, 4, 0, 0]}
+              radius={6}
               animationDuration={400}
             />
           </BarChart>

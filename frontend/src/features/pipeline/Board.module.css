@@ -6,11 +6,12 @@
   margin-bottom: 20px;
 }
 .header h1 {
+  line-height: 1.45;
   margin-top: 4px;
 }
 .tagline {
   margin-top: 2px;
-  font: italic 400 19px/1.4 var(--serif);
+  font: italic 400 19px var(--serif);
   color: var(--ink-muted);
 }
 .totals {
@@ -78,7 +79,7 @@
   margin-right: 12px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.6);
   color: var(--ink);
   font: 600 12px/1.45 var(--mono);
 }
@@ -92,6 +93,11 @@
   .chevronFigures {
     font-size: 12px;
     letter-spacing: -0.02em;
+  }
+}
+@media (min-width: 1600px) {
+  .chevronFigures {
+    letter-spacing: normal;
   }
 }
 
@@ -133,12 +139,12 @@
   box-shadow: var(--shadow);
 }
 .value {
-  font: 600 20px/1.45 var(--mono);
+  font: 600 20px var(--mono);
   letter-spacing: -0.02em;
 }
 .expected {
   margin-bottom: 8px;
-  font: 500 11.5px/1.45 var(--mono);
+  font: 500 11.5px var(--mono);
   color: var(--ink-muted);
 }
 .name {

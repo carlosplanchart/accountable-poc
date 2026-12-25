@@ -27,7 +27,7 @@ export function Funnel({ funnel }: { funnel: DashboardData["funnel"] }) {
           {funnel.map(({ stage, value, count }, i) => {
             const { name, fill, on } = stageInfo(stage);
             const top = widthOf(value) / 2;
-            const bottom = i < funnel.length - 1 ? widthOf(funnel[i + 1].value) / 2 : top * 0.85;
+            const bottom = i < funnel.length - 1 ? widthOf(funnel[i + 1].value) / 2 : top * 0.8;
             const y = i * (band + GAP);
             const middle = WIDTH / 2;
             return (

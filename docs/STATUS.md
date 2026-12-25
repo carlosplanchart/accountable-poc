@@ -28,6 +28,8 @@ The MVP is built, following `docs/plan.md`.
 - **2026-12-25: Phase 5, pipeline.** The board, with mouse and keyboard moves, totals and filters.
 - **2026-12-25: Phase 6, dashboard.** It follows `docs/mockups/d-chosen.html`.
 - **2026-12-25: Phase 7, full check.** All 207 tests pass: 104 backend, 69 frontend unit and 34 end-to-end. `npm test` also passes from a clean copy, and leaves the app's own database alone. Every section was tried in the real app with a scripted walkthrough, with no errors in the browser's console. Screenshots are in `docs/screens/`.
+- **2026-12-25: `npm test` checked and documented.** It runs all three suites, and a failing test in any of them makes its command fail. `AGENTS.md` now says to run it.
+- **2026-12-25: Compared with the chosen mockup.** The dashboard and pipeline were checked against `docs/mockups/d-chosen.html` in Playwright at 1600 px, and the differences in icons, sizes, spacing, charts and filter chips were fixed. `docs/screens/mockup-vs-app-dashboard.png` and `mockup-vs-app-pipeline.png` show them side by side. The numbered screenshots are from before this.
 
 ## Decisions made while building
 
