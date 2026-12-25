@@ -1,0 +1,27 @@
+{
+  "name": "accountable",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "cross-env API_PORT=8000 WEB_PORT=5173 concurrently --kill-others --names api,web --prefix-colors green,cyan \"uv run uvicorn backend.main:app --reload --reload-dir backend --port 8000\" \"npm -w frontend run dev\"",
+    "seed": "uv run python -m backend.seed",
+    "gen:api": "npm -w frontend run gen:api",
+    "test": "npm run test:unit && npm run test:api && npm run test:e2e",
+    "test:unit": "npm -w frontend run test",
+    "test:api": "uv run pytest",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0"
+  }
+}

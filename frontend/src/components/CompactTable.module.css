@@ -1,0 +1,33 @@
+/* The short tables on record pages */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  padding: 0 12px 8px 0;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.table td {
+  height: 44px;
+  padding: 6px 12px 6px 0;
+  border-top: 1px solid var(--line);
+}
+.table td:first-child {
+  font-weight: 600;
+}
+.table :is(th, td).right {
+  text-align: right;
+}
+.table :is(th, td):last-child {
+  padding-right: 0;
+}
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}

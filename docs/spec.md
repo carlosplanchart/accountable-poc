@@ -238,11 +238,12 @@ browser ──HTTP/JSON──> FastAPI (backend/, :8000) ──SQLAlchemy Core�
 ```
 
 - The root `package.json` has `frontend` as an npm workspace. Its scripts:
-  - `dev`: uses `concurrently` to run `uv run uvicorn backend.app.main:app --reload --port 8000` and `npm -w frontend run dev`
-  - `seed`: runs `uv run python -m backend.app.seed`
+  - `dev`: uses `concurrently` to run `uv run uvicorn backend.main:app --reload --port 8000` and `npm -w frontend run dev`
+  - `seed`: runs `uv run python -m backend.seed`
+  - `gen:api`: runs `npm -w frontend run gen:api`, which writes the frontend's API types from the backend's OpenAPI description
   - `test`: runs `npm -w frontend run test`, then `uv run pytest`, then `playwright test`
 - The database path comes from `ACCOUNTABLE_DB`, and defaults to `data/accountable.db`. `data/` is listed in `.gitignore`. The tests set it to a temporary file, and the Playwright web server uses `data/test.db`, which it seeds first.
-- SQLite runs with `PRAGMA foreign_keys = ON`. Deletes are done explicitly in the service layer, inside a transaction, so that the counts in the delete preview and the rule in decision 5 are under our control. The database's foreign keys are a safety net.
+- SQLite runs with `PRAGMA foreign_keys = ON`. Deletes are done explicitly in each feature's module, inside a transaction, so that the counts in the delete preview and the rule in decision 5 are under our control. The database's foreign keys are a safety net.
 
 ### 3.2 Data model (SQLAlchemy Core tables)
 
@@ -277,14 +278,15 @@ Everything is under `/api` and is JSON. Lists return every row. The models are d
 
 The frontend sends `?today=YYYY-MM-DD` with any request whose answer depends on the date, so "today" means the user's local date (decision 10). The server uses its own date when the parameter isn't sent.
 
-Backend layout: `backend/app/` holds:
+Backend layout: `backend/` is the Python package, grouped by feature. It holds:
 
-- `main.py`, which creates the app and runs the seed when the database is new
-- `db.py`, which defines the engine and the tables
-- `schemas.py`, with the Pydantic models
-- `routers/` for each kind of record
-- `services/`, with the rules for deleting, moving, probabilities and the dashboard
+- `main.py`, which creates the app, mounts each feature's router under `/api`, and runs the seed when the database is new
+- `db.py`, with the database path, the engine and the tables
+- `rules.py`, with the rules several features share: the stages and their usual probabilities, "today", and late, overdue and upcoming
+- `organizations.py`, `contacts.py`, `deals.py`, `activities.py` and `dashboard.py`, one module for each feature. Each holds its Pydantic schemas, its rules and queries as plain functions, and a thin router that calls them. `deals.py` also holds the pipeline: the board and moving a card.
 - `seed.py`
+
+A module that grows too big becomes a folder of the same name, such as `deals/`, at that point and not before. There is no CORS setup, because Vite forwards `/api` to the backend.
 
 The tests live in `backend/tests/`.
 
@@ -307,13 +309,13 @@ These are popular, well-supported libraries, as the tech stack asks:
 
 Frontend layout: `frontend/src/` holds:
 
-- `api/`, the typed client and one set of query hooks for each kind of record
-- `components/`, for DataTable, ConfirmDelete, StageBadge, Money, Timeline and ActivityForm
-- `features/`, for the dashboard, organizations, contacts, deals and pipeline
-- `lib/`, for money and date formatting, and the stage table with its colors and probabilities
+- `api/`, the typed client, the types generated from the backend's OpenAPI description by `openapi-typescript` (`schema.ts`, never edited by hand), and one set of query hooks for each kind of record
+- `components/`, for the shared pieces: DataTable, FormDialog, ConfirmDelete, StageBadge, LateBadge, EmptyState and Toast
+- `features/`, for the dashboard, organizations, contacts, deals, activities (Timeline and ActivityForm) and pipeline
+- `lib/`, for money and date formatting, and the stage order with its colors and usual probabilities
 - `styles/`, for the design tokens as CSS variables
 
-Styling uses plain CSS with CSS variables (CSS modules for each component), so the brand tokens live in one place. Rules that the backend also enforces, such as late and expected revenue, have a single copy in `lib/` for display. The backend's copy is the one that counts.
+Styling uses plain CSS with CSS variables (CSS modules for each component), so the brand tokens live in one place. Business rules live only in the backend: each deal comes from the API with `is_late` and `expected_revenue`. The frontend keeps the usual stage probabilities only so the pipeline can update a moved card before the server answers, and the server's answer then replaces them.
 
 ### 3.5 Visual design
 

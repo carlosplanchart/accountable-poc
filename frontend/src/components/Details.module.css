@@ -1,0 +1,45 @@
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.side h2 {
+  margin-bottom: 16px;
+}
+.content {
+  display: grid;
+  gap: 24px;
+}
+.details {
+  display: grid;
+  gap: 16px;
+}
+.details dt,
+.figures dt {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.details dd {
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.none {
+  color: var(--ink-muted);
+}
+.figures {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 24px;
+  background: color-mix(in srgb, var(--sea) 10%, white);
+}
+.figures dd {
+  margin-top: 4px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}

@@ -1,0 +1,257 @@
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.greeting {
+  margin-top: 6px;
+  font: 400 44px/1.1 var(--serif);
+  letter-spacing: -0.01em;
+}
+.greeting em {
+  color: var(--sea-text);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+/* Key figures beside the line chart */
+.hero {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  padding: 0;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.figures {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 26px 28px;
+  background: color-mix(in srgb, var(--sea) 10%, white);
+}
+.figures dt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.figure {
+  margin-top: 4px;
+  font: 600 28px/1.15 var(--mono);
+  letter-spacing: -0.03em;
+}
+.big {
+  font-size: 40px;
+}
+.change {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.up {
+  color: var(--sea-text);
+}
+.revenue {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 26px 28px 18px;
+}
+.revenueChart {
+  flex: 1;
+  min-height: 310px;
+}
+.barChart {
+  height: 250px;
+  margin-top: 14px;
+}
+.tooltip {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--mist);
+  font-size: 12px;
+  box-shadow: var(--shadow-lifted);
+}
+.tooltip strong {
+  font: 600 13px/1.5 var(--mono);
+  color: #fff;
+}
+.legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 3px;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.three > *,
+.two > * {
+  min-width: 0;
+}
+
+.funnel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  margin-top: 14px;
+}
+.funnel svg {
+  display: block;
+  width: 100%;
+  max-height: 270px;
+}
+.funnel text {
+  font: 600 13px var(--sans);
+}
+.funnel ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.funnel li {
+  display: flex;
+  flex-direction: column;
+}
+.funnel b {
+  font: 600 14px/1.4 var(--mono);
+}
+.funnel span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.stages {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+.stages li > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.stages b {
+  font: 500 13px/1.45 var(--mono);
+}
+.track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  border-radius: 5px;
+}
+
+.followUps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.followUps li {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+.followUps .overdue {
+  background: color-mix(in srgb, var(--raspberry) 8%, white);
+}
+.followUps li > div {
+  min-width: 0;
+}
+.followUps p {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.followUps a {
+  font-size: 12px;
+  font-weight: 500;
+}
+.followUps input {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1.6px solid #8fa5ac;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.followUps input:hover {
+  border-color: var(--sea-text);
+  background: color-mix(in srgb, var(--sea) 30%, white);
+}
+.due {
+  margin-top: 4px;
+  font: 600 12px/1.45 var(--mono);
+  color: var(--cerulean-text);
+}
+.overdue .due {
+  color: var(--raspberry-text);
+}
+
+.recent {
+  margin-top: 8px;
+}
+.recent li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-weight: 500;
+}
+.recent li + li {
+  border-top: 1px solid var(--line);
+}
+.recent time {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* On a small laptop the funnel gets a row to itself, so that its labels stay readable */
+@media (max-width: 1240px) {
+  .three {
+    grid-template-columns: 1fr 1fr;
+  }
+  .three > :first-child {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,6 +1,6 @@
 # Status
 
-No code has been written yet.
+The MVP is built, following `docs/plan.md`.
 
 ## Done
 
@@ -18,18 +18,51 @@ No code has been written yet.
 - **2026-12-23: Tools installed.** `uv` 0.14.0 was installed with winget, and it installed Python 3.12.16.
 - **2026-12-23: Mockups made.** `docs/mockups/` has three designs of the dashboard and pipeline, each as an HTML file with a screenshot beside it: A Workspace (`a-workspace`), B Midnight rail (`b-midnight-rail`) and C Ledger (`c-ledger`). They share their sample data in `mockup-data.js`.
 - **2026-12-23: Design chosen.** Mockup B's shell and dashboard, with mockup C's pipeline. `docs/mockups/d-chosen.html` combines them, with the feedback applied, and is the reference for the build. `docs/spec.md` records this as decision 15, and its requirements (R-NAV-1, R-PIPE-1, R-PIPE-8, R-DASH-1, R-DASH-3 to R-DASH-5, R-DASH-8) and section 3.5 now match it.
+- **2026-12-23: Plan written.** `docs/plan.md` lists the files that will change, the work in eight phases (0 to 7), the risks and the tests that prove it.
+- **2026-12-23: Plan layout simplified.** The backend is grouped by feature, one module each with its schemas, rules and router, in `backend/` (9 modules instead of about 18). The frontend gets its API types generated from the OpenAPI description, takes `is_late` and `expected_revenue` from the API, and has a `features/activities/` folder. `docs/spec.md` (sections 3.1, 3.3 and 3.4) now matches.
+- **2026-12-25: Phase 0, scaffold and commands.** `npm run dev`, `npm run seed`, `npm run gen:api` and `npm test` work on Windows.
+- **2026-12-25: Phase 1, backend.** The tables, rules, API, dashboard figures and sample data in `backend/`, with 104 pytest tests.
+- **2026-12-25: Phase 2, frontend shell.** The rail, routes, brand tokens, bundled fonts, API client with generated types, and the shared table, form, delete dialog and toast.
+- **2026-12-25: Phase 3, organizations, contacts and deals.** Tables, forms, record pages and deletes.
+- **2026-12-25: Phase 4, activities.** Timelines, follow-ups, edit, delete and "Mark done".
+- **2026-12-25: Phase 5, pipeline.** The board, with mouse and keyboard moves, totals and filters.
+- **2026-12-25: Phase 6, dashboard.** It follows `docs/mockups/d-chosen.html`.
+- **2026-12-25: Phase 7, full check.** All 207 tests pass: 104 backend, 69 frontend unit and 34 end-to-end. `npm test` also passes from a clean copy, and leaves the app's own database alone. Every section was tried in the real app with a scripted walkthrough, with no errors in the browser's console. Screenshots are in `docs/screens/`.
+
+## Decisions made while building
+
+The spec left these open, or the tools forced them:
+
+- **A main contact can't be moved to another organization** while they're the main contact on deals at the old one. The form says which deals block it. Otherwise a deal would break the rule that its main contact belongs to its organization.
+- **"Closing this month"** shows open deals only, since won and lost deals have already closed.
+- **"Best month"** in the greeting needs this month to beat every other month. A tie doesn't count.
+- **The probability field** is sent to the API only when it was typed in. That's how the backend tells "set by hand" from "not touched" (decision 7).
+- **The Late pill** uses the darker Raspberry, because its white text is small (decision 3).
+- **The end-to-end tests** use four copies of the app, on ports 8001 to 8004 and 5174 to 5177, so that spec files run side by side. The restart test uses port 8030. The plan had one copy.
+- **TypeScript stays on 5.9**, because `openapi-typescript` doesn't support 7 yet.
+- **Radix's DropdownMenu was left out**, because nothing needed a menu.
 
 ## Next
 
-- Commit the spec, the mockups and this file.
-- Build the MVP following `docs/spec.md`, using `docs/TECH_STACK.md` and the `brand` skill.
+- Commit the work.
+- For a later intent: sign-in and several users, as `docs/intent.md` says.
 
 ## How to run
 
-You need Node 24 or later, `uv` (https://docs.astral.sh/uv/) and Google Chrome. `uv` fetches Python 3.12 by itself.
+You need Node 24 or later, `uv` (https://docs.astral.sh/uv/) and Google Chrome (for the tests). `uv` fetches Python 3.12 by itself. If you have just installed `uv`, open a new terminal so that it's found.
 
-The app hasn't been built yet. Once it is, these commands will work (see `docs/TECH_STACK.md`):
+Install once, from the repo root:
 
-- `npm run dev` starts the app
-- `npm test` runs all the tests
-- `npm run seed` resets the data to the sample data
+```
+npm install
+uv sync
+```
+
+Then:
+
+- `npm run dev` starts the app. Open http://localhost:5173. The first start creates the database and fills it with sample data. Stop it with Ctrl+C.
+- `npm run seed` deletes all the data and loads the sample data again. It works whether the app is running or not.
+- `npm test` runs all the tests. They use their own database and ports, so your data and a running app are left alone. `npm run test:unit`, `npm run test:api` and `npm run test:e2e` run one suite each.
+- `npm run gen:api` writes the frontend's API types again. Run it after changing a schema in the backend.
+
+Your data is in `data/accountable.db`.
