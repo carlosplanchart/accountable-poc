@@ -1,10 +1,10 @@
 # Status
 
-The MVP is built, following `docs/plan.md`.
+The MVP is built, following `docs/changes/mvp/plan.md`. `docs/spec.md` describes the product as it stands today.
 
 ## Done
 
-- **2026-12-23: Intent clarified.** `docs/intent.md` now records the answers from the intent interview:
+- **2026-12-23: Intent clarified.** `docs/changes/mvp/intent.md` records the answers from the intent interview:
   - What deleting does to linked records.
   - Which fields are required, and that tables show about 25 rows to a page.
   - The probability of close for each stage.
@@ -18,7 +18,7 @@ The MVP is built, following `docs/plan.md`.
 - **2026-12-23: Tools installed.** `uv` 0.14.0 was installed with winget, and it installed Python 3.12.16.
 - **2026-12-23: Mockups made.** `docs/mockups/` has three designs of the dashboard and pipeline, each as an HTML file with a screenshot beside it: A Workspace (`a-workspace`), B Midnight rail (`b-midnight-rail`) and C Ledger (`c-ledger`). They share their sample data in `mockup-data.js`.
 - **2026-12-23: Design chosen.** Mockup B's shell and dashboard, with mockup C's pipeline. `docs/mockups/d-chosen.html` combines them, with the feedback applied, and is the reference for the build. `docs/spec.md` records this as decision 15, and its requirements (R-NAV-1, R-PIPE-1, R-PIPE-8, R-DASH-1, R-DASH-3 to R-DASH-5, R-DASH-8) and section 3.5 now match it.
-- **2026-12-23: Plan written.** `docs/plan.md` lists the files that will change, the work in eight phases (0 to 7), the risks and the tests that prove it.
+- **2026-12-23: Plan written.** `docs/changes/mvp/plan.md` lists the files that will change, the work in eight phases (0 to 7), the risks and the tests that prove it.
 - **2026-12-23: Plan layout simplified.** The backend is grouped by feature, one module each with its schemas, rules and router, in `backend/` (9 modules instead of about 18). The frontend gets its API types generated from the OpenAPI description, takes `is_late` and `expected_revenue` from the API, and has a `features/activities/` folder. `docs/spec.md` (sections 3.1, 3.3 and 3.4) now matches.
 - **2026-12-25: Phase 0, scaffold and commands.** `npm run dev`, `npm run seed`, `npm run gen:api` and `npm test` work on Windows.
 - **2026-12-25: Phase 1, backend.** The tables, rules, API, dashboard figures and sample data in `backend/`, with 104 pytest tests.
@@ -30,6 +30,7 @@ The MVP is built, following `docs/plan.md`.
 - **2026-12-25: Phase 7, full check.** All 207 tests pass: 104 backend, 69 frontend unit and 34 end-to-end. `npm test` also passes from a clean copy, and leaves the app's own database alone. Every section was tried in the real app with a scripted walkthrough, with no errors in the browser's console. Screenshots are in `docs/screens/`.
 - **2026-12-25: `npm test` checked and documented.** It runs all three suites, and a failing test in any of them makes its command fail. `AGENTS.md` now says to run it.
 - **2026-12-25: Compared with the chosen mockup.** The dashboard and pipeline were checked against `docs/mockups/d-chosen.html` in Playwright at 1600 px, and the differences in icons, sizes, spacing, charts and filter chips were fixed. `docs/screens/mockup-vs-app-dashboard.png` and `mockup-vs-app-pipeline.png` show them side by side. The numbered screenshots are from before this.
+- **2026-12-27: Docs reorganized for future changes.** `docs/spec.md` now describes the whole product, checked against the code, and is the authority on it. Each change has its own folder, `docs/changes/<branch name>/`, with its `intent.md` and `plan.md`. The MVP's are in `docs/changes/mvp/`. No code changed.
 
 ## Decisions made while building
 
@@ -46,8 +47,7 @@ The spec left these open, or the tools forced them:
 
 ## Next
 
-- Commit the work.
-- For a later intent: sign-in and several users, as `docs/intent.md` says.
+- For a later change: sign-in and several users.
 
 ## How to run
 

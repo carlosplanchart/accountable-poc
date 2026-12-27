@@ -18,3 +18,21 @@ Recursive self-improvement
 
 Harness engineering for coding agents
 - Six practices to apply the harness to your project.
+
+1.Shared capabilities
+Instructions, skills and MCP configs,
+versioned like code
+
+
+spec.md and REVIEW.md should be centrally shared, but any changes should have their own intent and plan.md
+
+The repo as memory
+- Markdown documents with references for progressive disclosure
+
+Enforced standards
+- Standards baked in: type checking, lint, style, coverage, secrets
+
+Feedback in the loop
+
+Harness discipline
+Agent got it wrong? Add a test, a rule or a hook

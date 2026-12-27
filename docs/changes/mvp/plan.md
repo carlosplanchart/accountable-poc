@@ -1,6 +1,8 @@
 # Plan: building the Accountable MVP
 
-This plan builds what `docs/intent.md` describes, the way `docs/spec.md` designs it. Requirement IDs (R-…) and decision numbers refer to the spec. The visual reference is `docs/mockups/d-chosen.html` and its screenshot.
+> This is the record of the MVP change, which is finished. `docs/spec.md` describes the product as it stands today.
+
+This plan builds what `docs/changes/mvp/intent.md` describes, the way `docs/spec.md` designs it. Requirement IDs (R-…) and decision numbers refer to the spec. The visual reference is `docs/mockups/d-chosen.html` and its screenshot.
 
 ## 1. Files that change
 

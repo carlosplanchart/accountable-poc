@@ -1,5 +1,7 @@
 # Intent: the Accountable MVP
 
+> This is the record of the MVP change, which is finished. `docs/spec.md` describes the product as it stands today.
+
 ## Problem
 
 A small business keeps track of its customers and sales in spreadsheets, inboxes and people's heads. Nobody can see at a glance which companies we deal with, who our contacts are, what's in the sales pipeline, what happened last with a customer or what needs doing next.
