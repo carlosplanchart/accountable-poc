@@ -15,7 +15,7 @@
     "gen:api": "npm -w frontend run gen:api",
     "check": "concurrently --group --timings --max-processes 4 \"npm:check:static:*\" npm:test",
     "check:quick": "concurrently --group --timings --max-processes 4 \"npm:check:static:*\" npm:test:unit npm:test:api",
-    "check:static:prettier": "prettier --check frontend e2e package.json \"*.{js,ts}\"",
+    "check:static:prettier": "prettier --check frontend e2e .claude/hooks package.json \"*.{js,ts}\"",
     "check:static:eslint": "eslint --max-warnings 0 .",
     "check:static:tsc": "npm -w frontend run typecheck",
     "check:static:ruff-format": "uv run ruff format --check",
@@ -23,7 +23,7 @@
     "check:static:ty": "uv run ty check",
     "check:static:secrets-history": "gitleaks git . --redact --no-banner",
     "check:static:secrets-files": "gitleaks dir . --config gitleaks-files.toml --redact --no-banner",
-    "format": "prettier --write --log-level warn frontend e2e package.json \"*.{js,ts}\" && uv run ruff format",
+    "format": "prettier --write --log-level warn frontend e2e .claude/hooks package.json \"*.{js,ts}\" && uv run ruff format",
     "test": "npm run test:unit && npm run test:api && npm run test:e2e",
     "test:unit": "npm -w frontend run test",
     "test:api": "uv run pytest --cov --cov-fail-under=65",
@@ -39,6 +39,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
+    "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
     "typescript-eslint": "^8.77.0"
   }

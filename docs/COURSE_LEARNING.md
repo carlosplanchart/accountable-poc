@@ -36,3 +36,10 @@ Feedback in the loop
 
 Harness discipline
 Agent got it wrong? Add a test, a rule or a hook
+
+Feedback in the loop: hooks
+By hand, agent hook, pre-commit hook, CI
+
+npm run check - this is done by hand
+agent hook - we can configure this so that the agent has to run this check before completing a task.
+CI - you can automate into the standard CI process

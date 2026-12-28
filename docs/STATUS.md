@@ -33,6 +33,7 @@ The MVP is built, following `docs/changes/mvp/plan.md`. `docs/spec.md` describes
 - **2026-12-27: Docs reorganized for future changes.** `docs/spec.md` now describes the whole product, checked against the code, and is the authority on it. Each change has its own folder, `docs/changes/<branch name>/`, with its `intent.md` and `plan.md`. The MVP's are in `docs/changes/mvp/`. No code changed.
 - **2026-12-28: `npm run check` added.** It runs Prettier, ESLint, tsc, ruff, ty, gitleaks and `npm test`, with a complexity limit of 15 and at least 65% unit test coverage on each side. What it found is fixed in the code, with no rule switched off, and the frontend has 23 more unit tests, for its pages. ESLint stays on 9, because `eslint-plugin-jsx-a11y` doesn't support 10 yet.
 - **2026-12-28: Works when the network drops.** Saves and page loads used to wait, with no message, until the computer was back online. They now carry on, because the API is on the same computer, and an end-to-end test covers it.
+- **2026-12-28: Hooks added.** A lefthook pre-commit hook formats the staged files, then runs lint, types and gitleaks. Two Claude Code hooks run `npm run check:quick` at the end of a turn, sending a failure back once, and block edits to `.env`. Each was tested in a scratch clone, with real commits and a real Claude Code session.
 
 ## Decisions made while building
 

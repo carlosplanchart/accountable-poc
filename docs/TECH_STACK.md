@@ -17,6 +17,11 @@ Commands are npm scripts in a `package.json` at the repo root, with `frontend/` 
 - `npm run check` runs Prettier, ESLint, tsc, ruff, ty, gitleaks and all the tests, and fails if any fails. `npm run check:quick` leaves out the end-to-end tests
 - `npm run format` fixes the formatting
 
+Hooks run the checks automatically. `npm install` sets up the git one:
+
+- lefthook, before each commit: formats the staged files, then runs ESLint, ruff, tsc, ty and gitleaks, without the tests (`lefthook.yml`)
+- Claude Code (`.claude/settings.json` and `.claude/hooks/`): runs `npm run check:quick` at the end of a turn, and blocks edits to `.env`
+
 `docs/STATUS.md` says how to run the app. `README.md` is the course's own guide, so leave it as it is.
 
 Testing will cover:

@@ -23,6 +23,12 @@ Run `npm run check` from the repo root before you call a piece of work finished.
 
 While you work, `npm run check:quick` runs the same checks without the end-to-end tests, and `npm run format` fixes the formatting.
 
+Hooks run some of this for you. Don't bypass them, such as with `git commit --no-verify`:
+
+- Before each commit, lefthook (`lefthook.yml`) formats the staged files, then runs lint, types and gitleaks
+- When Claude Code finishes a turn, `.claude/hooks/check-on-stop.mjs` runs `npm run check:quick` and sends a failure back once
+- `.claude/hooks/protect-env.mjs` blocks Claude Code from editing `.env`. Ask the user to make the change
+
 `npm test` runs every test and fails if any fail, or if the unit tests of the frontend or the backend cover less than 65% of the code: the frontend unit tests (Vitest, after a type check), the backend unit tests (pytest) and the end-to-end tests (Playwright). Fix failures; don't skip or delete tests to make it pass.
 
 To run one suite: `npm run test:unit`, `npm run test:api` or `npm run test:e2e`.

@@ -1,0 +1,30 @@
+# Runs before each commit. The tests are left out, so that it stays quick.
+pre-commit:
+  piped: true # format first, and stop if that fails
+  jobs:
+    - name: format
+      group:
+        parallel: true
+        jobs:
+          - name: prettier
+            glob: ["frontend/**", "e2e/**", ".claude/hooks/**", "package.json", "*.{js,ts}"]
+            run: npx prettier --write --ignore-unknown --log-level warn {staged_files}
+            stage_fixed: true
+          - name: ruff-format
+            glob: "*.{py,pyi}"
+            run: uv run ruff format {staged_files}
+            stage_fixed: true
+    - name: check
+      group:
+        parallel: true
+        jobs:
+          - name: eslint
+            run: npm run check:static:eslint
+          - name: ruff
+            run: npm run check:static:ruff
+          - name: tsc
+            run: npm run check:static:tsc
+          - name: ty
+            run: npm run check:static:ty
+          - name: gitleaks
+            run: gitleaks git . --pre-commit --staged --redact --no-banner
