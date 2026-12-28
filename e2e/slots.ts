@@ -1,6 +1,7 @@
 /** The tests' own today: a Wednesday afternoon. The sample data and the browser's clock both use it. */
 export const TODAY = "2026-12-23";
-export const WORKERS = 4;
+/** GitHub's runner has few CPUs, and four browsers and apps at once are too slow there. */
+export const WORKERS = process.env.CI ? 2 : 4;
 
 /** The ports and the database file of one worker: backend 8001 and up, frontend 5174 and up. */
 export function slot(index: number) {

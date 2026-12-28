@@ -34,6 +34,7 @@ The MVP is built, following `docs/changes/mvp/plan.md`. `docs/spec.md` describes
 - **2026-12-28: `npm run check` added.** It runs Prettier, ESLint, tsc, ruff, ty, gitleaks and `npm test`, with a complexity limit of 15 and at least 65% unit test coverage on each side. What it found is fixed in the code, with no rule switched off, and the frontend has 23 more unit tests, for its pages. ESLint stays on 9, because `eslint-plugin-jsx-a11y` doesn't support 10 yet.
 - **2026-12-28: Works when the network drops.** Saves and page loads used to wait, with no message, until the computer was back online. They now carry on, because the API is on the same computer, and an end-to-end test covers it.
 - **2026-12-28: Hooks added.** A lefthook pre-commit hook formats the staged files, then runs lint, types and gitleaks. Two Claude Code hooks run `npm run check:quick` at the end of a turn, sending a failure back once, and block edits to `.env`. Each was tested in a scratch clone, with real commits and a real Claude Code session.
+- **2026-12-28: CI added.** `.github/workflows/ci.yml` scans for secrets, then runs `npm run check`, on every push to any branch. If it fails, the Playwright report is uploaded to the run.
 
 ## Decisions made while building
 
@@ -44,7 +45,7 @@ The spec left these open, or the tools forced them:
 - **"Best month"** in the greeting needs this month to beat every other month. A tie doesn't count.
 - **The probability field** is sent to the API only when it was typed in. That's how the backend tells "set by hand" from "not touched" (decision 7).
 - **The Late pill** uses the darker Raspberry, because its white text is small (decision 3).
-- **The end-to-end tests** use four copies of the app, on ports 8001 to 8004 and 5174 to 5177, so that spec files run side by side. The restart test uses port 8030. The plan had one copy.
+- **The end-to-end tests** use four copies of the app, on ports 8001 to 8004 and 5174 to 5177, so that spec files run side by side. The restart test uses port 8030. The plan had one copy. On CI there are two copies and a longer time limit, because the runner has fewer CPUs.
 - **TypeScript stays on 5.9**, because `openapi-typescript` doesn't support 7 yet.
 - **Radix's DropdownMenu was left out**, because nothing needed a menu.
 

@@ -22,6 +22,8 @@ Hooks run the checks automatically. `npm install` sets up the git one:
 - lefthook, before each commit: formats the staged files, then runs ESLint, ruff, tsc, ty and gitleaks, without the tests (`lefthook.yml`)
 - Claude Code (`.claude/settings.json` and `.claude/hooks/`): runs `npm run check:quick` at the end of a turn, and blocks edits to `.env`
 
+GitHub Actions runs `npm run check` on every push to any branch (`.github/workflows/ci.yml`). It scans for secrets first, and uploads the Playwright report if anything fails.
+
 `docs/STATUS.md` says how to run the app. `README.md` is the course's own guide, so leave it as it is.
 
 Testing will cover:

@@ -18,7 +18,7 @@ async function start() {
       (answer) => answer.ok,
       () => false,
     );
-  await expect.poll(answers, { timeout: 20_000 }).toBe(true);
+  await expect.poll(answers, { timeout: 60_000 }).toBe(true);
 }
 
 async function stop() {

@@ -20,7 +20,9 @@ export default defineConfig({
   // on its own ports, so they don't disturb each other, your data or your running app.
   workers: WORKERS,
   fullyParallel: false,
-  reporter: "list",
+  timeout: process.env.CI ? 120_000 : 30_000, // GitHub's runner is slower
+  // CI uploads the HTML report when the checks fail.
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
     // Playwright gives each worker its number before the worker reads this file.
     baseURL: slot(Number(process.env.TEST_PARALLEL_INDEX ?? 0)).web,
