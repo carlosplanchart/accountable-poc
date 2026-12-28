@@ -17,6 +17,8 @@ When a change alters the product, update `docs/spec.md` in the same change
 
 Update `docs/STATUS.md` when you finish a piece of work
 
+At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md`
+
 ## Testing
 
 Run `npm run check` from the repo root before you call a piece of work finished. It runs every check, and fails if any fail: Prettier, ESLint and tsc for the frontend, ruff and ty for the backend, gitleaks across the repo, and `npm test`. Fix what it finds; don't weaken or switch off a rule without asking first.
