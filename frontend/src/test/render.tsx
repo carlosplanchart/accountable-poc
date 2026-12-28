@@ -5,18 +5,18 @@ import { MemoryRouter } from "react-router";
 import { vi } from "vitest";
 import { ToastProvider } from "../components/Toast";
 
-export function renderApp(ui: ReactNode) {
+export function renderApp(ui: ReactNode, path = "/") {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
       <ToastProvider>
-        <MemoryRouter>{ui}</MemoryRouter>
+        <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
       </ToastProvider>
     </QueryClientProvider>,
   );
 }
 
-export type Sent = { method: string; path: string; body: any };
+export type Sent = { method: string; path: string; body: unknown };
 
 /** Answers requests from a list of paths, and records what was sent. */
 export function mockApi(answers: Record<string, unknown>): Sent[] {

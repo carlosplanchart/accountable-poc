@@ -146,7 +146,14 @@ describe("saving", () => {
     await waitFor(() => expect(sent).toEqual([["/api/deals/5/move", { stage: "won", index: 0 }]]));
     const won = [deal(6, "won", 5000), { ...deal(5, "won", 1000), name: "From the server" }];
     setServer([...DEALS.slice(0, 4), ...won]);
-    answer(new Response(JSON.stringify([{ stage: "proposal", deals: [] }, { stage: "won", deals: won }])));
+    answer(
+      new Response(
+        JSON.stringify([
+          { stage: "proposal", deals: [] },
+          { stage: "won", deals: won },
+        ]),
+      ),
+    );
     await waitFor(() => expect(result.current.state.deals[5].name).toBe("From the server"));
     expect(result.current.state.columns.won).toEqual([6, 5]);
   });

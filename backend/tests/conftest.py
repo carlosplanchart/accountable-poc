@@ -72,9 +72,7 @@ class Api:
         return self.post("/organizations", {"name": name, **fields})
 
     def contact(self, organization, name="Jane Smith", **fields):
-        return self.post(
-            "/contacts", {"name": name, "organization_id": organization["id"], **fields}
-        )
+        return self.post("/contacts", {"name": name, "organization_id": organization["id"], **fields})
 
     def deal(self, organization, name="Acme renewal", stage="new", value=1000, **fields):
         body = {"name": name, "organization_id": organization["id"], "stage": stage, "value": value}

@@ -6,13 +6,14 @@ from collections.abc import Iterator
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Depends
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
     Column,
+    ColumnElement,
     Connection,
     Date,
     DateTime,
@@ -28,6 +29,9 @@ from sqlalchemy import (
     create_engine,
     event,
     false,
+    func,
+    insert,
+    select,
 )
 from sqlalchemy.exc import SAWarning
 
@@ -85,9 +89,7 @@ deals = Table(
     Column("close_date", Date),
     Column("position", Integer, nullable=False),
     *_timestamps(),
-    CheckConstraint(
-        "stage IN ('new', 'qualified', 'proposal', 'negotiation', 'won', 'lost')", name="deal_stage"
-    ),
+    CheckConstraint("stage IN ('new', 'qualified', 'proposal', 'negotiation', 'won', 'lost')", name="deal_stage"),
     CheckConstraint("value >= 0", name="deal_value"),
     CheckConstraint("probability BETWEEN 0 AND 100", name="deal_probability"),
     Index("ix_deals_stage_position", "stage", "position"),
@@ -129,6 +131,16 @@ def _engine_for(path: Path) -> Engine:
 
 def get_engine() -> Engine:
     return _engine_for(database_path())
+
+
+def add(conn: Connection, table: Table, values: dict[str, Any]) -> int:
+    """Insert a row, and return its id."""
+    return conn.execute(insert(table).values(**values).returning(table.c.id)).scalar_one()
+
+
+def count(conn: Connection, *where: ColumnElement[bool]) -> int:
+    """How many rows match. The table comes from the conditions."""
+    return conn.execute(select(func.count()).where(*where)).scalar_one()
 
 
 def get_connection() -> Iterator[Connection]:

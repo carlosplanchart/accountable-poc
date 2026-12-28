@@ -101,7 +101,9 @@ test("deleting says what goes with it, and then it's gone", async ({ page }) => 
   await openRecord(page, "organizations", "Lumen Software");
   await page.getByRole("button", { name: "Delete" }).click();
   const confirm = page.getByRole("alertdialog");
-  await expect(confirm).toContainText(/This also deletes 3 contacts, 3 deals and \d+ activities\. This can't be undone\./);
+  await expect(confirm).toContainText(
+    /This also deletes 3 contacts, 3 deals and \d+ activities\. This can't be undone\./,
+  );
   await confirm.getByRole("button", { name: "Delete" }).click();
   await expect(page).toHaveURL(/\/organizations$/);
   await expect(row(page, "Atlas Freight")).toBeVisible();

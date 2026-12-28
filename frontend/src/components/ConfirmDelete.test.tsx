@@ -10,7 +10,11 @@ test.each([
     { contacts: 4, deals: 3, activities: 17 },
     "This also deletes 4 contacts, 3 deals and 17 activities. This can't be undone.",
   ],
-  ["organizations" as const, { contacts: 1, deals: 0, activities: 0 }, "This also deletes 1 contact. This can't be undone."],
+  [
+    "organizations" as const,
+    { contacts: 1, deals: 0, activities: 0 },
+    "This also deletes 1 contact. This can't be undone.",
+  ],
   ["organizations" as const, { contacts: 0, deals: 0, activities: 0 }, "This can't be undone."],
   [
     "contacts" as const,

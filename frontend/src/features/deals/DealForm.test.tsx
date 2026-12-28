@@ -40,7 +40,10 @@ async function show(props: Partial<Parameters<typeof DealForm>[0]> = {}) {
 }
 const save = () => userEvent.click(screen.getByRole("button", { name: "Save" }));
 const contact = () => screen.getByLabelText<HTMLSelectElement>("Main contact");
-const contactNames = () => within(contact()).getAllByRole("option").map((o) => o.textContent);
+const contactNames = () =>
+  within(contact())
+    .getAllByRole("option")
+    .map((o) => o.textContent);
 const probability = () => screen.getByLabelText(/^Probability/);
 
 test("the required fields are marked, and it won't save without them", async () => {
@@ -114,8 +117,12 @@ test("a typed probability stays when the stage changes", async () => {
 
 test("what the server refuses is shown by the field", async () => {
   await show({ deal: DEAL });
-  vi.stubGlobal("fetch", async () =>
-    new Response(JSON.stringify({ detail: [{ loc: ["body", "name"], msg: "Value error, Too short." }] }), { status: 422 }),
+  vi.stubGlobal(
+    "fetch",
+    async () =>
+      new Response(JSON.stringify({ detail: [{ loc: ["body", "name"], msg: "Value error, Too short." }] }), {
+        status: 422,
+      }),
   );
   await save();
   expect(await screen.findByText("Too short.")).toBeInTheDocument();

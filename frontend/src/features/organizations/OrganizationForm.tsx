@@ -14,17 +14,19 @@ const schema = z.object({
   notes: z.string(),
 });
 
+const startingValues = (organization?: Organization): z.infer<typeof schema> => ({
+  name: organization?.name ?? "",
+  website: organization?.website ?? "",
+  industry: organization?.industry ?? "",
+  notes: organization?.notes ?? "",
+});
+
 export function OrganizationForm({ organization, onClose }: { organization?: Organization; onClose: () => void }) {
   const toast = useToast();
   const save = useSaveOrganization(organization?.id);
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: {
-      name: organization?.name ?? "",
-      website: organization?.website ?? "",
-      industry: organization?.industry ?? "",
-      notes: organization?.notes ?? "",
-    },
+    defaultValues: startingValues(organization),
   });
   const { errors } = form.formState;
 

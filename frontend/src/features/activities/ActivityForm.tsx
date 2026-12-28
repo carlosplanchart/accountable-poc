@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { useSaveActivity } from "../../api/activities";
 import type { Activity, Contact, Deal } from "../../api/client";
@@ -43,6 +43,18 @@ export function ActivityForm(props: Props) {
   return contacts && deals ? <Form {...props} contacts={contacts} deals={deals} /> : null;
 }
 
+type Linked = { contact_id?: number | null; deal_id?: number | null };
+
+const startingValues = (activity: Activity | undefined, linked: Linked): z.infer<typeof schema> => ({
+  type: activity && activity.type !== "stage_change" ? activity.type : "note",
+  contact_id: String(linked.contact_id ?? ""),
+  deal_id: String(linked.deal_id ?? ""),
+  description: activity?.description ?? "",
+  occurred_at: activity?.occurred_at.slice(0, 16) ?? format(new Date(), "yyyy-MM-dd'T'HH:mm"),
+  follow_up_date: activity?.follow_up_date ?? "",
+  follow_up_done: activity?.follow_up_done ?? false,
+});
+
 type FormProps = Props & { contacts: Contact[]; deals: Deal[] };
 
 function Form({ activity, organizationId, contactId, dealId, onClose, contacts, deals }: FormProps) {
@@ -51,17 +63,10 @@ function Form({ activity, organizationId, contactId, dealId, onClose, contacts, 
   const start = activity ?? { contact_id: contactId, deal_id: dealId };
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: {
-      type: activity && activity.type !== "stage_change" ? activity.type : "note",
-      contact_id: String(start.contact_id ?? ""),
-      deal_id: String(start.deal_id ?? ""),
-      description: activity?.description ?? "",
-      occurred_at: activity?.occurred_at.slice(0, 16) ?? format(new Date(), "yyyy-MM-dd'T'HH:mm"),
-      follow_up_date: activity?.follow_up_date ?? "",
-      follow_up_done: activity?.follow_up_done ?? false,
-    },
+    defaultValues: startingValues(activity, start),
   });
   const { errors } = form.formState;
+  const followUpDate = useWatch({ control: form.control, name: "follow_up_date" });
 
   const submit = form.handleSubmit(async (values) => {
     try {
@@ -132,7 +137,7 @@ function Form({ activity, organizationId, contactId, dealId, onClose, contacts, 
       <Field label="Follow up on" half error={errors.follow_up_date?.message}>
         {(input) => <input {...input} type="date" {...form.register("follow_up_date")} />}
       </Field>
-      {activity && form.watch("follow_up_date") && (
+      {activity && followUpDate && (
         <label className={styles.doneBox}>
           <input type="checkbox" {...form.register("follow_up_done")} /> Follow-up done
         </label>

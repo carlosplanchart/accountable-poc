@@ -57,13 +57,7 @@ export function WonLostChart({ monthly }: { monthly: Month[] }) {
               }}
             />
             <Bar dataKey="won_count" fill="var(--sea)" maxBarSize={14} radius={6} animationDuration={400} />
-            <Bar
-              dataKey="lost_count"
-              fill="var(--cerulean)"
-              maxBarSize={14}
-              radius={6}
-              animationDuration={400}
-            />
+            <Bar dataKey="lost_count" fill="var(--cerulean)" maxBarSize={14} radius={6} animationDuration={400} />
           </BarChart>
         </ResponsiveContainer>
       </div>

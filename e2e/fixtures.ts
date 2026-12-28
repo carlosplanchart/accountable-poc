@@ -10,12 +10,9 @@ export function seed(database: string) {
 }
 
 /** Call this at the top of each spec file, so that it starts from the sample data. */
-export const useFreshData = () =>
-  test.beforeAll(({}, testInfo) => seed(slot(testInfo.parallelIndex).env.ACCOUNTABLE_DB));
+export const useFreshData = () => test.beforeAll(() => seed(slot(test.info().parallelIndex).env.ACCOUNTABLE_DB));
 
 export const test = base.extend<{ watchConsole: void }>({
-  baseURL: ({}, use, testInfo) => use(slot(testInfo.parallelIndex).web),
-
   // Fixes the clock, and fails a test if the page logs an error.
   watchConsole: [
     async ({ page }, use) => {

@@ -18,5 +18,12 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./src/test/setup.ts",
     include: ["src/**/*.test.{ts,tsx}"],
+    coverage: {
+      // Every source file counts, including those that no test loads.
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/api/schema.ts"],
+      reporter: ["text"],
+      thresholds: { statements: 65, branches: 65, functions: 65, lines: 65 },
+    },
   },
 });

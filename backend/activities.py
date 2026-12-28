@@ -70,9 +70,7 @@ def _select() -> Select:
 
 def _out(rows, today: date) -> list[ActivityOut]:
     return [
-        ActivityOut(
-            **row, follow_up_state=follow_up_state(row["follow_up_date"], row["follow_up_done"], today)
-        )
+        ActivityOut(**row, follow_up_state=follow_up_state(row["follow_up_date"], row["follow_up_done"], today))
         for row in rows
     ]
 
@@ -115,7 +113,7 @@ def _check_links(conn: Connection, data: ActivityIn) -> None:
 def create(conn: Connection, data: ActivityIn, today: date) -> ActivityOut:
     _refuse_stage_change(data.type)
     _check_links(conn, data)
-    new_id = conn.execute(insert(db.activities).values(**data.model_dump())).inserted_primary_key[0]
+    new_id = db.add(conn, db.activities, data.model_dump())
     return get(conn, new_id, today)
 
 

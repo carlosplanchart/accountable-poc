@@ -83,9 +83,7 @@ def local_now(today: date) -> datetime:
 
 def field_error(field: str, message: str) -> HTTPException:
     """A 422 in the same shape as FastAPI's own, so forms can show it by the field."""
-    return HTTPException(
-        422, detail=[{"loc": ["body", field], "msg": message, "type": "value_error"}]
-    )
+    return HTTPException(422, detail=[{"loc": ["body", field], "msg": message, "type": "value_error"}])
 
 
 def not_found(kind: str) -> HTTPException:

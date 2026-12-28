@@ -12,21 +12,31 @@ from sqlalchemy import Connection, delete, insert, inspect
 
 from backend import db
 from backend.activities import stage_change_text
-from backend.rules import STAGE_PROBABILITY
+from backend.rules import STAGE_PROBABILITY, Stage
 
 ORGANIZATIONS = [
     # name, website, industry, notes
     ("Lumen Software", "lumensoftware.example", "Software", "Renews every January. Prefers annual billing."),
     ("Ironvale Manufacturing", "ironvale.example", "Manufacturing", "Two plants. IT decisions go through Dev Patel."),
     ("Harbor Health", "harborhealth.example", "Healthcare", "Needs a data protection review before signing."),
-    ("Brightside Retail", "brightsideretail.example", "Retail", "42 stores. Nothing goes live in November or December."),
+    (
+        "Brightside Retail",
+        "brightsideretail.example",
+        "Retail",
+        "42 stores. Nothing goes live in November or December.",
+    ),
     ("Northwind Logistics", "northwindlogistics.example", "Logistics", "Fleet of 180 vehicles across three depots."),
     ("Crestline Finance", "crestlinefinance.example", "Finance", "Procurement takes about six weeks."),
     ("Westbrook College", "westbrookcollege.example", "Education", "Budget is set in April for the new school year."),
     ("Seaview Hotels", "seaviewhotels.example", "Hospitality", "Nine hotels. Quietest in January and February."),
     ("Pinegrove Clinics", "pinegroveclinics.example", "Healthcare", "Introduced by Harbor Health."),
     ("Atlas Freight", "atlasfreight.example", "Logistics", None),
-    ("Copperfield Foods", "copperfieldfoods.example", "Manufacturing", "Family business. Visit in person when possible."),
+    (
+        "Copperfield Foods",
+        "copperfieldfoods.example",
+        "Manufacturing",
+        "Family business. Visit in person when possible.",
+    ),
     ("Juniper Analytics", "juniperanalytics.example", "Software", None),
 ]
 
@@ -65,7 +75,7 @@ CONTACTS = [
 ]
 
 # Open deals close a number of days from today. A minus sign means late.
-OPEN_DEALS = [
+OPEN_DEALS: list[tuple[str, str, str | None, Stage, int, int, int | None]] = [
     # name, organization, main contact, stage, value, close in days, probability set by hand
     ("Fleet tracking pilot", "Northwind Logistics", "Jordan Shaw", "new", 24_000, 82, None),
     ("Clinic scheduling", "Pinegrove Clinics", "Maya Goldberg", "new", 18_500, 67, None),
@@ -88,7 +98,7 @@ OPEN_DEALS = [
 ]
 
 # Closed deals closed on a day of the month, a number of months ago.
-CLOSED_DEALS = [
+CLOSED_DEALS: list[tuple[str, str, str, Stage, int, int, int]] = [
     # name, organization, main contact, stage, value, months ago, day
     ("Store rollout phase 1", "Brightside Retail", "Kim Sato", "won", 140_000, 0, 5),
     ("Annual support", "Lumen Software", "Priya Nair", "won", 52_000, 1, 20),
@@ -257,35 +267,32 @@ def seed(conn: Connection, today: date) -> None:
     conn.execute(insert(db.deals), rows)
 
     entries = [
-        dict(
-            type=kind,
-            contact_id=contact_ids[contact] if contact else None,
-            deal_id=deal_ids[deal] if deal else None,
-            description=description,
-            occurred_at=ago(days),
-            follow_up_date=None if follow_up is None else today + timedelta(days=follow_up),
-            follow_up_done=done,
-        )
+        {
+            "type": kind,
+            "contact_id": contact_ids[contact] if contact else None,
+            "deal_id": deal_ids[deal] if deal else None,
+            "description": description,
+            "occurred_at": ago(days),
+            "follow_up_date": None if follow_up is None else today + timedelta(days=follow_up),
+            "follow_up_done": done,
+        }
         for kind, contact, deal, description, days, follow_up, done in ACTIVITIES
     ] + [
-        dict(
-            type="stage_change",
-            contact_id=None,
-            deal_id=deal_ids[name],
-            description=stage_change_text(old, new),
-            occurred_at=moment,
-            follow_up_date=None,
-            follow_up_done=False,
-        )
+        {
+            "type": "stage_change",
+            "contact_id": None,
+            "deal_id": deal_ids[name],
+            "description": stage_change_text(old, new),
+            "occurred_at": moment,
+            "follow_up_date": None,
+            "follow_up_done": False,
+        }
         for name, old, new, moment in moves
     ]
     entries.sort(key=lambda entry: entry["occurred_at"])
     conn.execute(
         insert(db.activities),
-        [
-            dict(id=i, created_at=e["occurred_at"], updated_at=e["occurred_at"], **e)
-            for i, e in enumerate(entries, 1)
-        ],
+        [dict(id=i, created_at=e["occurred_at"], updated_at=e["occurred_at"], **e) for i, e in enumerate(entries, 1)],
     )
 
 
@@ -301,9 +308,7 @@ def seed_if_new() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Reset the data to the sample data.")
-    parser.add_argument(
-        "--today", type=date.fromisoformat, default=date.today(), help="YYYY-MM-DD, for the tests"
-    )
+    parser.add_argument("--today", type=date.fromisoformat, default=date.today(), help="YYYY-MM-DD, for the tests")
     today = parser.parse_args().today
     engine = db.get_engine()
     db.metadata.create_all(engine)

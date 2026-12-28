@@ -16,7 +16,5 @@ export const useContactTimeline = (id: number) =>
 /** Adds a contact, or saves the one with this id. */
 export const useSaveContact = (id?: number) =>
   useChange((input: ContactInput) =>
-    id === undefined
-      ? api<Contact>("POST", "/contacts", input)
-      : api<Contact>("PUT", `/contacts/${id}`, input),
+    id === undefined ? api<Contact>("POST", "/contacts", input) : api<Contact>("PUT", `/contacts/${id}`, input),
   );

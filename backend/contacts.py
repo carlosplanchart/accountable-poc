@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter
 from pydantic import AfterValidator, BaseModel
-from sqlalchemy import ColumnElement, Connection, delete, func, insert, or_, select, update
+from sqlalchemy import ColumnElement, Connection, delete, func, or_, select, update
 
 from backend import activities, db, deals
 from backend.activities import ActivityOut
@@ -73,9 +73,7 @@ def get(conn: Connection, contact_id: int) -> ContactOut:
 
 def page(conn: Connection, contact_id: int, today: date) -> ContactPage:
     contact = get(conn, contact_id)
-    return ContactPage(
-        **contact.model_dump(), deals=deals.find(conn, today, d.main_contact_id == contact_id)
-    )
+    return ContactPage(**contact.model_dump(), deals=deals.find(conn, today, d.main_contact_id == contact_id))
 
 
 def _check_organization(conn: Connection, organization_id: int) -> None:
@@ -85,8 +83,7 @@ def _check_organization(conn: Connection, organization_id: int) -> None:
 
 def create(conn: Connection, data: ContactIn) -> ContactOut:
     _check_organization(conn, data.organization_id)
-    result = conn.execute(insert(db.contacts).values(**data.model_dump()))
-    return get(conn, result.inserted_primary_key[0])
+    return get(conn, db.add(conn, db.contacts, data.model_dump()))
 
 
 def change(conn: Connection, contact_id: int, data: ContactIn) -> ContactOut:
@@ -94,7 +91,7 @@ def change(conn: Connection, contact_id: int, data: ContactIn) -> ContactOut:
     _check_organization(conn, data.organization_id)
     if data.organization_id != old.organization_id:
         # A deal's main contact has to belong to the deal's organization (R-FRM-5).
-        count = conn.scalar(select(func.count()).where(d.main_contact_id == contact_id))
+        count = db.count(conn, d.main_contact_id == contact_id)
         if count:
             what = "1 deal" if count == 1 else f"{count} deals"
             raise field_error(
@@ -110,18 +107,14 @@ def timeline(conn: Connection, contact_id: int, today: date) -> list[ActivityOut
     """Their own activities, and those on the deals where they are the main contact."""
     get(conn, contact_id)
     their_deals = select(d.id).where(d.main_contact_id == contact_id)
-    return activities.newest(
-        conn, today, or_(a.contact_id == contact_id, a.deal_id.in_(their_deals))
-    )
+    return activities.newest(conn, today, or_(a.contact_id == contact_id, a.deal_id.in_(their_deals)))
 
 
 def delete_impact(conn: Connection, contact_id: int) -> ContactImpact:
     get(conn, contact_id)
     return ContactImpact(
-        activities=conn.scalar(
-            select(func.count()).where(a.contact_id == contact_id, a.deal_id.is_(None))
-        ),
-        deals_unlinked=conn.scalar(select(func.count()).where(d.main_contact_id == contact_id)),
+        activities=db.count(conn, a.contact_id == contact_id, a.deal_id.is_(None)),
+        deals_unlinked=db.count(conn, d.main_contact_id == contact_id),
     )
 
 
@@ -129,14 +122,10 @@ def remove(conn: Connection, contact_id: int) -> None:
     get(conn, contact_id)
     # A deal never loses its history: what is also on a deal stays there (decision 5).
     conn.execute(
-        update(db.activities)
-        .where(a.contact_id == contact_id, a.deal_id.is_not(None))
-        .values(contact_id=None)
+        update(db.activities).where(a.contact_id == contact_id, a.deal_id.is_not(None)).values(contact_id=None)
     )
     conn.execute(delete(db.activities).where(a.contact_id == contact_id))
-    conn.execute(
-        update(db.deals).where(d.main_contact_id == contact_id).values(main_contact_id=None)
-    )
+    conn.execute(update(db.deals).where(d.main_contact_id == contact_id).values(main_contact_id=None))
     conn.execute(delete(db.contacts).where(c.id == contact_id))
 
 

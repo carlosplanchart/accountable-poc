@@ -13,8 +13,8 @@ import {
   sortFn_text,
   tableFeatures,
   useTable,
-  type ColumnDef,
   type SortingState,
+  type ColumnHelper,
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { useState, type MouseEvent, type ReactNode } from "react";
@@ -38,8 +38,7 @@ const features = tableFeatures({
 
 /** For defining a table's columns. Return undefined for a missing value, and it sorts last. */
 export const columnsOf = <T extends object>() => createColumnHelper<typeof features, T>();
-// Each column has its own type of value, so the list as a whole can't name one.
-export type Columns<T extends object> = ColumnDef<typeof features, T, any>[];
+export type Columns<T extends object> = ReturnType<ColumnHelper<typeof features, T>["columns"]>;
 
 type Props<T extends { id: number; name: string }> = {
   data: T[];

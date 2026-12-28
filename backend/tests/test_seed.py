@@ -1,5 +1,6 @@
 from collections import Counter, defaultdict
 from datetime import date, timedelta
+from itertools import pairwise
 
 import pytest
 from fastapi.testclient import TestClient
@@ -94,7 +95,7 @@ def test_stage_changes_follow_on_from_each_other(data):
             continue
         steps = [a["description"].removeprefix("Moved from ").split(" to ") for a in history]
         assert steps[-1][1] == STAGE_NAME[deal["stage"]]
-        for before, after in zip(steps, steps[1:]):
+        for before, after in pairwise(steps):
             assert before[1] == after[0]
 
 

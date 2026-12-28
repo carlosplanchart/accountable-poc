@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from fastapi import APIRouter
 from pydantic import BaseModel
-from sqlalchemy import Connection, and_, delete, func, insert, or_, select, update
+from sqlalchemy import Connection, and_, delete, func, or_, select, update
 
 from backend import contacts, db, deals
 from backend.contacts import ContactOut
@@ -55,16 +55,10 @@ class OrganizationImpact(BaseModel):
 
 
 def find(conn: Connection, organization_id: int | None = None) -> list[OrganizationOut]:
-    contact_count = (
-        select(func.count()).where(c.organization_id == o.id).correlate(db.organizations)
-    )
+    contact_count = select(func.count()).where(c.organization_id == o.id).correlate(db.organizations)
     their_open_deals = and_(d.organization_id == o.id, d.stage.in_(OPEN_STAGES))
     open_count = select(func.count()).where(their_open_deals).correlate(db.organizations)
-    open_value = (
-        select(func.coalesce(func.sum(d.value), 0))
-        .where(their_open_deals)
-        .correlate(db.organizations)
-    )
+    open_value = select(func.coalesce(func.sum(d.value), 0)).where(their_open_deals).correlate(db.organizations)
     query = select(
         db.organizations,
         contact_count.scalar_subquery().label("contact_count"),
@@ -96,15 +90,12 @@ def page(conn: Connection, organization_id: int, today: date) -> OrganizationPag
 
 
 def create(conn: Connection, data: OrganizationIn) -> OrganizationOut:
-    result = conn.execute(insert(db.organizations).values(**data.model_dump()))
-    return get(conn, result.inserted_primary_key[0])
+    return get(conn, db.add(conn, db.organizations, data.model_dump()))
 
 
 def change(conn: Connection, organization_id: int, data: OrganizationIn) -> OrganizationOut:
     get(conn, organization_id)
-    conn.execute(
-        update(db.organizations).where(o.id == organization_id).values(**data.model_dump())
-    )
+    conn.execute(update(db.organizations).where(o.id == organization_id).values(**data.model_dump()))
     return get(conn, organization_id)
 
 
@@ -113,9 +104,7 @@ def _links(organization_id: int):
     contact_ids = select(c.id).where(c.organization_id == organization_id)
     deal_ids = select(d.id).where(d.organization_id == organization_id)
     # An activity that is also on another organization's deal stays there (decision 5).
-    activity = or_(
-        a.deal_id.in_(deal_ids), and_(a.contact_id.in_(contact_ids), a.deal_id.is_(None))
-    )
+    activity = or_(a.deal_id.in_(deal_ids), and_(a.contact_id.in_(contact_ids), a.deal_id.is_(None)))
     return contact_ids, deal_ids, activity
 
 
@@ -123,9 +112,9 @@ def delete_impact(conn: Connection, organization_id: int) -> OrganizationImpact:
     get(conn, organization_id)
     _, _, their_activities = _links(organization_id)
     return OrganizationImpact(
-        contacts=conn.scalar(select(func.count()).where(c.organization_id == organization_id)),
-        deals=conn.scalar(select(func.count()).where(d.organization_id == organization_id)),
-        activities=conn.scalar(select(func.count(a.id)).where(their_activities)),
+        contacts=db.count(conn, c.organization_id == organization_id),
+        deals=db.count(conn, d.organization_id == organization_id),
+        activities=db.count(conn, their_activities),
     )
 
 
@@ -133,9 +122,7 @@ def remove(conn: Connection, organization_id: int, today: date) -> None:
     get(conn, organization_id)
     contact_ids, _, their_activities = _links(organization_id)
     conn.execute(delete(db.activities).where(their_activities))
-    conn.execute(
-        update(db.activities).where(a.contact_id.in_(contact_ids)).values(contact_id=None)
-    )
+    conn.execute(update(db.activities).where(a.contact_id.in_(contact_ids)).values(contact_id=None))
     for deal in deals.find(conn, today, d.organization_id == organization_id):
         deals.remove(conn, deal.id, today)
     conn.execute(delete(db.contacts).where(c.organization_id == organization_id))
@@ -161,9 +148,7 @@ def get_organization(organization_id: int, conn: Conn, today: Today) -> Organiza
 
 
 @router.put("/{organization_id}")
-def update_organization(
-    organization_id: int, data: OrganizationIn, conn: Conn
-) -> OrganizationOut:
+def update_organization(organization_id: int, data: OrganizationIn, conn: Conn) -> OrganizationOut:
     return change(conn, organization_id, data)
 
 

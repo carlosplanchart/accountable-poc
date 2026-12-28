@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import type { Deal } from "../frontend/src/api/client";
 import { dragCard, drop, expect, openRecord, save, test, useFreshData } from "./fixtures";
 
 useFreshData();
@@ -6,12 +7,15 @@ test.use({ viewport: { width: 1440, height: 1300 } });
 
 const panel = (page: Page, name: string) => page.getByRole("region", { name });
 const figure = (page: Page, label: string | RegExp) =>
-  page.locator("dl > div").filter({ has: page.getByRole("term").filter({ hasText: label }) }).getByRole("definition");
+  page
+    .locator("dl > div")
+    .filter({ has: page.getByRole("term").filter({ hasText: label }) })
+    .getByRole("definition");
 
 test("the figures match the data", async ({ page, request, baseURL }) => {
-  const deals: any[] = await (await request.get(`${baseURL}/api/deals?today=2026-12-23`)).json();
+  const deals: Deal[] = await (await request.get(`${baseURL}/api/deals?today=2026-12-23`)).json();
   const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
-  const sum = (some: any[], key: string) => some.reduce((total, deal) => total + deal[key], 0);
+  const sum = (some: Deal[], key: "value" | "expected_revenue") => some.reduce((total, deal) => total + deal[key], 0);
   const open = deals.filter((d) => !["won", "lost"].includes(d.stage));
   const won = deals.filter((d) => d.stage === "won");
 
@@ -20,21 +24,26 @@ test("the figures match the data", async ({ page, request, baseURL }) => {
     "Good afternoon. December is your best month of the last 12.",
   );
   await expect(page.getByText("Wednesday, 23 December 2026")).toBeVisible();
-  const december = sum(won.filter((d) => d.close_date.startsWith("2026-12")), "value");
+  const december = sum(
+    won.filter((d) => d.close_date?.startsWith("2026-12")),
+    "value",
+  );
   await expect(figure(page, "Revenue won in December").first()).toHaveText(usd(december));
   await expect(figure(page, "Revenue won in December").last()).toHaveText("▲ 169% on November");
   await expect(figure(page, `Open pipeline · ${open.length} deals`)).toHaveAttribute("title", usd(sum(open, "value")));
   await expect(figure(page, "Expected revenue")).toHaveText(usd(sum(open, "expected_revenue")));
   await expect(figure(page, "Win rate")).toHaveText("67%");
 
-  await expect(panel(page, "Revenue won by month")).toContainText(`${usd(sum(won, "value"))} won from January to December 2026`);
+  await expect(panel(page, "Revenue won by month")).toContainText(
+    `${usd(sum(won, "value"))} won from January to December 2026`,
+  );
   await expect(panel(page, "Sales funnel").getByRole("listitem").first()).toHaveText(
     `${usd(sum(open, "value") + sum(won, "value"))}${open.length + won.length} deals`,
   );
   const proposal = deals.filter((d) => d.stage === "proposal");
-  await expect(panel(page, "Open pipeline by stage").getByRole("listitem").filter({ hasText: "Proposal" })).toContainText(
-    `Proposal · ${proposal.length}${usd(sum(proposal, "value"))}`,
-  );
+  await expect(
+    panel(page, "Open pipeline by stage").getByRole("listitem").filter({ hasText: "Proposal" }),
+  ).toContainText(`Proposal · ${proposal.length}${usd(sum(proposal, "value"))}`);
 });
 
 test("the charts are drawn", async ({ page }) => {
@@ -80,7 +89,9 @@ test("a new follow-up shows until it's done, and overdue ones are marked", async
   const followUps = panel(page, "Follow-ups");
   await expect(followUps).toContainText("4 overdue · 6 in the next 14 days");
   await expect(followUps.getByRole("listitem").filter({ hasText: "Overdue" })).toHaveCount(4);
-  await expect(followUps.getByRole("listitem").first()).toContainText("Send revised quoteRoute optimizationOverdue · 16 Dec");
+  await expect(followUps.getByRole("listitem").first()).toContainText(
+    "Send revised quoteRoute optimizationOverdue · 16 Dec",
+  );
   const mine = followUps.getByRole("listitem").filter({ hasText: "Send the price list" });
   await expect(mine).toContainText("Zoe CarterTomorrow");
   await mine.getByRole("checkbox").click();

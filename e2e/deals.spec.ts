@@ -65,9 +65,7 @@ test("deleting a deal deletes its activities", async ({ page, request, baseURL }
   const id = page.url().split("/").at(-1);
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   const confirm = page.getByRole("alertdialog", { name: "Delete ERP integration?" });
-  await expect(confirm).toContainText(
-    "This also deletes 4 activities, including stage changes. This can't be undone.",
-  );
+  await expect(confirm).toContainText("This also deletes 4 activities, including stage changes. This can't be undone.");
   await confirm.getByRole("button", { name: "Delete" }).click();
   await expect(page).toHaveURL(/\/deals$/);
   expect((await request.get(`${baseURL}/api/deals/${id}/timeline`)).status()).toBe(404);

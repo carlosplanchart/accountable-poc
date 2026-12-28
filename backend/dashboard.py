@@ -86,9 +86,7 @@ def _monthly(found: list[DealOut], today: date) -> list[Month]:
         closed = [x for x in found if x.close_date and x.close_date.isoformat()[:7] == key]
         won = [x for x in closed if x.stage == "won"]
         lost = [x for x in closed if x.stage == "lost"]
-        months.append(
-            Month(month=key, won_count=len(won), won_revenue=_value(won), lost_count=len(lost))
-        )
+        months.append(Month(month=key, won_count=len(won), won_revenue=_value(won), lost_count=len(lost)))
     return months
 
 

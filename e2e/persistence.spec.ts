@@ -13,7 +13,11 @@ async function start() {
     env,
     detached: !windows, // a process group of its own, so that stop() ends all of it
   });
-  const answers = () => fetch(`http://127.0.0.1:${PORT}/api/health`).then((answer) => answer.ok, () => false);
+  const answers = () =>
+    fetch(`http://127.0.0.1:${PORT}/api/health`).then(
+      (answer) => answer.ok,
+      () => false,
+    );
   await expect.poll(answers, { timeout: 20_000 }).toBe(true);
 }
 
@@ -32,11 +36,14 @@ test.beforeAll(async () => {
 test.afterAll(stop);
 
 test("changes are still there after a restart, and npm run seed brings back the sample data", async ({ page }) => {
-  await page.route((url) => url.pathname.startsWith("/api/"), (route) => {
-    const url = new URL(route.request().url());
-    url.host = `127.0.0.1:${PORT}`;
-    return route.continue({ url: url.href });
-  });
+  await page.route(
+    (url) => url.pathname.startsWith("/api/"),
+    (route) => {
+      const url = new URL(route.request().url());
+      url.host = `127.0.0.1:${PORT}`;
+      return route.continue({ url: url.href });
+    },
+  );
   await page.setViewportSize({ width: 1440, height: 1300 });
 
   await page.goto("/organizations");

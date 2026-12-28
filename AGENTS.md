@@ -19,6 +19,10 @@ Update `docs/STATUS.md` when you finish a piece of work
 
 ## Testing
 
-Run `npm test` from the repo root before you call a piece of work finished. It runs every test and fails if any fail: the frontend unit tests (Vitest, after a type check), the backend unit tests (pytest) and the end-to-end tests (Playwright). Fix failures; don't skip or delete tests to make it pass.
+Run `npm run check` from the repo root before you call a piece of work finished. It runs every check, and fails if any fail: Prettier, ESLint and tsc for the frontend, ruff and ty for the backend, gitleaks across the repo, and `npm test`. Fix what it finds; don't weaken or switch off a rule without asking first.
+
+While you work, `npm run check:quick` runs the same checks without the end-to-end tests, and `npm run format` fixes the formatting.
+
+`npm test` runs every test and fails if any fail, or if the unit tests of the frontend or the backend cover less than 65% of the code: the frontend unit tests (Vitest, after a type check), the backend unit tests (pytest) and the end-to-end tests (Playwright). Fix failures; don't skip or delete tests to make it pass.
 
 To run one suite: `npm run test:unit`, `npm run test:api` or `npm run test:e2e`.

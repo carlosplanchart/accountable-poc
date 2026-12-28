@@ -44,8 +44,8 @@ Each requirement has an ID so that tests and reviews can refer to it.
 - **R-RUN-1** `npm run dev` starts the backend and the frontend together on Mac, Linux and Windows, and prints the address to open. The address is `http://localhost:5173`, and the API runs on `http://localhost:8000`.
 - **R-RUN-2** The first time the app starts, if there is no database, the backend creates one and fills it with the sample data. Later starts leave the data alone, even if every record has been deleted.
 - **R-RUN-3** `npm run seed` deletes all the data and loads the sample data again. It works whether the app is running or not.
-- **R-RUN-4** `npm test` runs the frontend unit tests, the backend unit tests and the end-to-end tests, and fails if any of them fails. The tests use their own database files and ports, so they never touch the user's data or a running app.
-- **R-RUN-5** Nothing at runtime needs the internet: no font, script or image is loaded from a CDN.
+- **R-RUN-4** `npm test` runs the frontend unit tests, the backend unit tests and the end-to-end tests, and fails if any of them fails, or if the unit tests cover less than 65% of the frontend or the backend. The tests use their own database files and ports, so they never touch the user's data or a running app.
+- **R-RUN-5** Nothing at runtime needs the internet: no font, script or image is loaded from a CDN. Saving and loading carry on if the network drops while the app is open.
 - **R-RUN-6** Every change is saved to SQLite as soon as it's made, and is still there after a browser refresh and after the app restarts.
 
 ### 2.2 Navigation and layout

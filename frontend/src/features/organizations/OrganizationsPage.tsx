@@ -64,12 +64,7 @@ export function OrganizationsPage() {
       )}
       {form && <OrganizationForm organization={form === "new" ? undefined : form} onClose={() => setForm(null)} />}
       {deleting && (
-        <ConfirmDelete
-          kind="organizations"
-          id={deleting.id}
-          name={deleting.name}
-          onClose={() => setDeleting(null)}
-        />
+        <ConfirmDelete kind="organizations" id={deleting.id} name={deleting.name} onClose={() => setDeleting(null)} />
       )}
     </>
   );

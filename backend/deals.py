@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
-from sqlalchemy import ColumnElement, Connection, delete, func, insert, select, update
+from sqlalchemy import ColumnElement, Connection, delete, select, update
 
 from backend import activities, db
 from backend.activities import ActivityOut
@@ -118,11 +118,7 @@ def _column_ids(conn: Connection, stage: Stage) -> list[int]:
 
 def _renumber(conn: Connection, ids: list[int]) -> None:
     for position, deal_id in enumerate(ids):
-        conn.execute(
-            update(db.deals)
-            .where(d.id == deal_id, d.position != position)
-            .values(position=position)
-        )
+        conn.execute(update(db.deals).where(d.id == deal_id, d.position != position).values(position=position))
 
 
 def _place(conn: Connection, deal_id: int, stage: Stage, index: int | None = None) -> None:
@@ -145,11 +141,7 @@ def move(conn: Connection, deal_id: int, stage: Stage, index: int, today: date) 
     """Put a card at its new place. Returns the columns that changed."""
     old = get(conn, deal_id, today).stage
     if stage != old:
-        conn.execute(
-            update(db.deals)
-            .where(d.id == deal_id)
-            .values(stage=stage, probability=STAGE_PROBABILITY[stage])
-        )
+        conn.execute(update(db.deals).where(d.id == deal_id).values(stage=stage, probability=STAGE_PROBABILITY[stage]))
         _renumber(conn, _column_ids(conn, old))
         activities.write_stage_change(conn, deal_id, old, stage, today)
     _place(conn, deal_id, stage, index)
@@ -164,9 +156,8 @@ def create(conn: Connection, data: DealIn, today: date) -> DealOut:
     values = data.model_dump()
     if data.probability is None:
         values["probability"] = STAGE_PROBABILITY[data.stage]
-    last = conn.scalar(select(func.count()).where(d.stage == data.stage))
-    result = conn.execute(insert(db.deals).values(**values, position=last))
-    return get(conn, result.inserted_primary_key[0], today)
+    values["position"] = db.count(conn, d.stage == data.stage)
+    return get(conn, db.add(conn, db.deals, values), today)
 
 
 def change(conn: Connection, deal_id: int, data: DealIn, today: date) -> DealOut:
@@ -191,8 +182,7 @@ def timeline(conn: Connection, deal_id: int, today: date) -> list[ActivityOut]:
 
 def delete_impact(conn: Connection, deal_id: int, today: date) -> DealImpact:
     get(conn, deal_id, today)
-    count = conn.scalar(select(func.count()).where(db.activities.c.deal_id == deal_id))
-    return DealImpact(activities=count)
+    return DealImpact(activities=db.count(conn, db.activities.c.deal_id == deal_id))
 
 
 def remove(conn: Connection, deal_id: int, today: date) -> None:

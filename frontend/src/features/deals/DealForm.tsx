@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import type { Contact, Deal, Organization, Stage } from "../../api/client";
 import { useContacts } from "../../api/contacts";
@@ -43,6 +43,16 @@ export function DealForm(props: Props) {
   return organizations && contacts ? <Form {...props} organizations={organizations} contacts={contacts} /> : null;
 }
 
+const startingValues = (deal: Deal | undefined, stage: Stage, organizationId?: number): z.infer<typeof schema> => ({
+  name: deal?.name ?? "",
+  organization_id: String(deal?.organization_id ?? organizationId ?? ""),
+  main_contact_id: String(deal?.main_contact_id ?? ""),
+  stage: deal?.stage ?? stage,
+  value: deal ? String(deal.value) : "",
+  probability: String(deal?.probability ?? stageInfo(stage).probability),
+  close_date: deal?.close_date ?? "",
+});
+
 type FormProps = Props & { organizations: Organization[]; contacts: Contact[] };
 
 function Form({ deal, organizationId, stage: startStage = "new", onClose, organizations, contacts }: FormProps) {
@@ -52,18 +62,13 @@ function Form({ deal, organizationId, stage: startStage = "new", onClose, organi
   const [probabilityTyped, setProbabilityTyped] = useState(false);
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: {
-      name: deal?.name ?? "",
-      organization_id: String(deal?.organization_id ?? organizationId ?? ""),
-      main_contact_id: String(deal?.main_contact_id ?? ""),
-      stage: deal?.stage ?? startStage,
-      value: deal ? String(deal.value) : "",
-      probability: String(deal?.probability ?? stageInfo(startStage).probability),
-      close_date: deal?.close_date ?? "",
-    },
+    defaultValues: startingValues(deal, startStage, organizationId),
   });
   const { errors } = form.formState;
-  const organization = form.watch("organization_id");
+  const [organization, mainContactId] = useWatch({
+    control: form.control,
+    name: ["organization_id", "main_contact_id"],
+  });
   const theirContacts = contacts.filter((contact) => String(contact.organization_id) === organization);
 
   function followOrganization(chosen: string) {
@@ -123,12 +128,7 @@ function Form({ deal, organizationId, stage: startStage = "new", onClose, organi
       </Field>
       <Field label="Main contact" half error={errors.main_contact_id?.message}>
         {(input) => (
-          <select
-            {...input}
-            {...form.register("main_contact_id")}
-            value={form.watch("main_contact_id")}
-            disabled={!organization}
-          >
+          <select {...input} {...form.register("main_contact_id")} value={mainContactId} disabled={!organization}>
             <option value="">{organization ? "No contact" : "Choose an organization first"}</option>
             {theirContacts.map(({ id, name }) => (
               <option key={id} value={id}>

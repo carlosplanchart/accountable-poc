@@ -27,11 +27,7 @@ function Loaded({ deal }: { deal: Deal }) {
   const close = () => setOpen(null);
   return (
     <>
-      <PageHeader
-        back={{ to: "/deals", label: "Deals" }}
-        title={deal.name}
-        badge={<StageBadge stage={deal.stage} />}
-      >
+      <PageHeader back={{ to: "/deals", label: "Deals" }} title={deal.name} badge={<StageBadge stage={deal.stage} />}>
         <button className="btn" onClick={() => setOpen("edit")}>
           Edit
         </button>

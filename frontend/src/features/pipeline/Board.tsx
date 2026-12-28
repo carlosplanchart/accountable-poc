@@ -16,11 +16,7 @@ import {
   type DragOverEvent,
   type UniqueIdentifier,
 } from "@dnd-kit/core";
-import {
-  SortableContext,
-  useSortable,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
+import { SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Plus } from "lucide-react";
 import { useRef, type Dispatch } from "react";
@@ -105,8 +101,7 @@ export function Board({ state, dispatch, onDrop, filter, onAdd }: Props) {
   const announcements: Announcements = {
     onDragStart: ({ active }) => `Picked up ${nameOf(active.id)}.`,
     onDragOver: ({ active, over }) => (over ? `${nameOf(active.id)} is over ${where(over.id)}.` : undefined),
-    onDragEnd: ({ active, over }) =>
-      over ? `${nameOf(active.id)} was dropped in ${where(over.id)}.` : undefined,
+    onDragEnd: ({ active, over }) => (over ? `${nameOf(active.id)} was dropped in ${where(over.id)}.` : undefined),
     onDragCancel: ({ active }) => `${nameOf(active.id)} is back where it was.`,
   };
 
@@ -186,6 +181,8 @@ function SortableCard({ deal }: { deal: Deal }) {
       className={isDragging ? `${styles.slot} ${styles.landing}` : styles.slot}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       {...attributes}
+      role="button"
+      tabIndex={0}
       aria-roledescription="deal card"
       {...listeners}
       onClick={open}

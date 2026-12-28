@@ -102,8 +102,7 @@ export function Field({ label, required = false, error, hint, half, children }: 
 
 /** Shows what the server refused: by the field if the form has it, or above the buttons. */
 export function showServerErrors<T extends FieldValues, C, O>(form: UseFormReturn<T, C, O>, error: unknown) {
-  const { fields, message } =
-    error instanceof ApiError ? error : new ApiError("Something went wrong. Try again.", 0);
+  const { fields, message } = error instanceof ApiError ? error : new ApiError("Something went wrong. Try again.", 0);
   const known = Object.keys(form.getValues());
   const elsewhere: string[] = [];
   for (const [name, text] of Object.entries(fields)) {

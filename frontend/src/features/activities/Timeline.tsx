@@ -78,7 +78,12 @@ export function Timeline({ timeline, organizationId, contactId, dealId }: Props)
                       <Check size={14} aria-hidden /> Mark done
                     </button>
                   )}
-                  <button className="icon-btn" aria-label="Edit activity" title="Edit" onClick={() => setForm(activity)}>
+                  <button
+                    className="icon-btn"
+                    aria-label="Edit activity"
+                    title="Edit"
+                    onClick={() => setForm(activity)}
+                  >
                     <Pencil size={15} aria-hidden />
                   </button>
                   <button

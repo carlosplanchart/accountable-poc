@@ -35,19 +35,21 @@ export function ContactForm(props: Props) {
   return organizations ? <Form {...props} organizations={organizations} /> : null;
 }
 
+const startingValues = (contact?: Contact, organizationId?: number): z.infer<typeof schema> => ({
+  name: contact?.name ?? "",
+  email: contact?.email ?? "",
+  phone: contact?.phone ?? "",
+  job_title: contact?.job_title ?? "",
+  organization_id: String(contact?.organization_id ?? organizationId ?? ""),
+  status: contact?.status ?? "lead",
+});
+
 function Form({ contact, organizationId, onClose, organizations }: Props & { organizations: Organization[] }) {
   const toast = useToast();
   const save = useSaveContact(contact?.id);
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: {
-      name: contact?.name ?? "",
-      email: contact?.email ?? "",
-      phone: contact?.phone ?? "",
-      job_title: contact?.job_title ?? "",
-      organization_id: String(contact?.organization_id ?? organizationId ?? ""),
-      status: contact?.status ?? "lead",
-    },
+    defaultValues: startingValues(contact, organizationId),
   });
   const { errors } = form.formState;
 

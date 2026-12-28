@@ -4,7 +4,9 @@ import { slot, TODAY, WORKERS } from "./e2e/slots";
 // Playwright starts its web servers one after the other, so one command starts them
 // all together, and e2e/ready.ts waits until every one of them answers.
 const servers = Array.from({ length: WORKERS }, (_, index) => slot(index).env).flatMap((env) => {
-  const set = Object.entries(env).map(([name, value]) => `${name}=${value}`).join(" ");
+  const set = Object.entries(env)
+    .map(([name, value]) => `${name}=${value}`)
+    .join(" ");
   return [
     `cross-env ${set} uv run python -m backend.seed --today ${TODAY} && cross-env ${set} uv run uvicorn backend.main:app --port ${env.API_PORT} --log-level warning`,
     `cross-env ${set} npm -w frontend run dev`,
@@ -20,6 +22,8 @@ export default defineConfig({
   fullyParallel: false,
   reporter: "list",
   use: {
+    // Playwright gives each worker its number before the worker reads this file.
+    baseURL: slot(Number(process.env.TEST_PARALLEL_INDEX ?? 0)).web,
     channel: "chrome",
     viewport: { width: 1440, height: 900 },
     // A trace of every test makes the suite much slower. To get one: npx playwright test --trace on

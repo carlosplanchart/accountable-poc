@@ -31,6 +31,8 @@ The MVP is built, following `docs/changes/mvp/plan.md`. `docs/spec.md` describes
 - **2026-12-25: `npm test` checked and documented.** It runs all three suites, and a failing test in any of them makes its command fail. `AGENTS.md` now says to run it.
 - **2026-12-25: Compared with the chosen mockup.** The dashboard and pipeline were checked against `docs/mockups/d-chosen.html` in Playwright at 1600 px, and the differences in icons, sizes, spacing, charts and filter chips were fixed. `docs/screens/mockup-vs-app-dashboard.png` and `mockup-vs-app-pipeline.png` show them side by side. The numbered screenshots are from before this.
 - **2026-12-27: Docs reorganized for future changes.** `docs/spec.md` now describes the whole product, checked against the code, and is the authority on it. Each change has its own folder, `docs/changes/<branch name>/`, with its `intent.md` and `plan.md`. The MVP's are in `docs/changes/mvp/`. No code changed.
+- **2026-12-28: `npm run check` added.** It runs Prettier, ESLint, tsc, ruff, ty, gitleaks and `npm test`, with a complexity limit of 15 and at least 65% unit test coverage on each side. What it found is fixed in the code, with no rule switched off, and the frontend has 23 more unit tests, for its pages. ESLint stays on 9, because `eslint-plugin-jsx-a11y` doesn't support 10 yet.
+- **2026-12-28: Works when the network drops.** Saves and page loads used to wait, with no message, until the computer was back online. They now carry on, because the API is on the same computer, and an end-to-end test covers it.
 
 ## Decisions made while building
 
@@ -51,7 +53,7 @@ The spec left these open, or the tools forced them:
 
 ## How to run
 
-You need Node 24 or later, `uv` (https://docs.astral.sh/uv/) and Google Chrome (for the tests). `uv` fetches Python 3.12 by itself. If you have just installed `uv`, open a new terminal so that it's found.
+You need Node 24 or later, `uv` (https://docs.astral.sh/uv/), Google Chrome (for the tests) and `gitleaks` (https://github.com/gitleaks/gitleaks, for `npm run check`). `uv` fetches Python 3.12 by itself. If you have just installed `uv`, open a new terminal so that it's found.
 
 Install once, from the repo root:
 
@@ -65,6 +67,7 @@ Then:
 - `npm run dev` starts the app. Open http://localhost:5173. The first start creates the database and fills it with sample data. Stop it with Ctrl+C.
 - `npm run seed` deletes all the data and loads the sample data again. It works whether the app is running or not.
 - `npm test` runs all the tests. They use their own database and ports, so your data and a running app are left alone. `npm run test:unit`, `npm run test:api` and `npm run test:e2e` run one suite each.
+- `npm run check` runs every check: formatting, linting, types, secrets and all the tests. `npm run check:quick` leaves out the end-to-end tests, and `npm run format` fixes the formatting.
 - `npm run gen:api` writes the frontend's API types again. Run it after changing a schema in the backend.
 
 Your data is in `data/accountable.db`.
