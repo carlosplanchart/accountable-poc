@@ -11,7 +11,7 @@ A dark mode with a toggle on every page, across every section.
 ## Constraints
 
 - Light mode stays the default, and the app remembers the choice.
-- Light mode looks exactly as it does today, apart from the toggle.
+- Light mode looks exactly as it does today, apart from the toggle and slightly darker secondary text (see Decisions).
 - Colors stay in one place, as tokens, with no scattered overrides.
 - Text in dark mode meets the same contrast rules as spec.md.
 - Charts, dialogs and messages follow the mode too.
@@ -19,9 +19,11 @@ A dark mode with a toggle on every page, across every section.
 
 ## Decisions
 
-- **Toggle:** at the top right of every page, in the header area, beside any buttons already there. The dashboard and the record pages make room for it too.
+- **Toggle:** at the bottom of the navigation rail, because the rail is on every page and not every page has a header. Page headers stay as they are.
 - **Panels:** in dark mode, panels and cards are pure black `#000000` on the `#04232E` page background, as the brand skill says.
 - **Navigation rail:** stays Midnight `#073B4C` in both modes.
+- **Secondary text in light mode:** goes from `#5B7680` to `#536C76`, along with the text of the Lost badge. The old gray falls below the 4.5:1 minimum on the page background (4.36:1) and on tints (4.0:1).
+- **After the screenshots:** look at whether black panels stand out enough from the dark page (1.3:1), and adjust then if they don't.
 
 ## Not in this change
 

@@ -31,9 +31,9 @@ And four kinds of record:
 
 ### 1.3 Limits
 
-The product doesn't have: sign-in, user accounts or several users; a dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; editable pipeline stages; importing or exporting data; or undo.
+The product doesn't have: sign-in, user accounts or several users; a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; editable pipeline stages; importing or exporting data; or undo.
 
-It's designed for a laptop or desktop screen of 1280 px wide or more, in light mode. It's still usable at 1024 px.
+It's designed for a laptop or desktop screen of 1280 px wide or more. It's still usable at 1024 px. It has a light mode, which is the default, and a dark mode (section 2.13).
 
 ## 2. Requirements
 
@@ -46,7 +46,7 @@ Each requirement has an ID so that tests and reviews can refer to it.
 - **R-RUN-3** `npm run seed` deletes all the data and loads the sample data again. It works whether the app is running or not.
 - **R-RUN-4** `npm test` runs the frontend unit tests, the backend unit tests and the end-to-end tests, and fails if any of them fails, or if the unit tests cover less than 65% of the frontend or the backend. The tests use their own database files and ports, so they never touch the user's data or a running app.
 - **R-RUN-5** Nothing at runtime needs the internet: no font, script or image is loaded from a CDN. Saving and loading carry on if the network drops while the app is open.
-- **R-RUN-6** Every change is saved to SQLite as soon as it's made, and is still there after a browser refresh and after the app restarts.
+- **R-RUN-6** Every change to a record is saved to SQLite as soon as it's made, and is still there after a browser refresh and after the app restarts.
 
 ### 2.2 Navigation and layout
 
@@ -228,6 +228,15 @@ The columns of each table:
   - probabilities match their stages, except for one or two deals with a probability set by hand
   - each stage's cards have their own positions
 
+### 2.13 Dark mode
+
+- **R-MODE-1** The app has a light mode and a dark mode. It starts in light mode, whatever the computer's own setting is, until the user chooses dark.
+- **R-MODE-2** A toggle at the bottom of the navigation rail is on every page, including a page that's still loading, couldn't load or has nothing at its address. It switches the whole app at once, without reloading the page or losing anything on it, such as a search or a filter.
+- **R-MODE-3** The choice is remembered in the browser, so it's still there after a refresh, on every page and after the app restarts. It isn't part of the sales data, so `npm run seed` leaves it alone, and another browser starts in light mode. If the browser can't store it, the toggle still works until the page is reloaded.
+- **R-MODE-4** A page opens in the remembered mode from the start, with no flash of the other one.
+- **R-MODE-5** Everything follows the mode: all five sections, the record pages, charts and their tooltips, forms, dialogs, short messages, and the parts the browser draws, such as scrollbars and date pickers.
+- **R-MODE-6** The toggle works with the keyboard. Screen readers hear it as "Dark mode", and whether it's on.
+
 ## 3. Design
 
 ### 3.1 Architecture
@@ -306,6 +315,7 @@ The libraries, which are popular and well supported, as the tech stack asks:
 | Charts | Recharts. The funnel is drawn as SVG, because Recharts' funnel can't be laid out as the design needs. |
 | Drag and drop | dnd-kit (`@dnd-kit/core` and `@dnd-kit/sortable`, with keyboard support) |
 | Dialogs and messages | Radix UI primitives (Dialog, AlertDialog and Toast) |
+| Dark mode | None. CSS variables and a few lines of our own code are enough. |
 | Icons | lucide-react |
 | Fonts | `@fontsource/instrument-sans`, `@fontsource/instrument-serif` and `@fontsource/jetbrains-mono` |
 | Dates | date-fns |
@@ -316,9 +326,9 @@ Frontend layout: `frontend/src/` holds:
 - `components/`, for the shared pieces, such as DataTable, FormDialog, ConfirmDelete, StageBadge, LateBadge, EmptyState and Toast
 - `features/`, for the dashboard, organizations, contacts, deals, activities (Timeline and ActivityForm) and pipeline
 - `lib/`, for money and date formatting, form helpers, and the stage order with its colors and usual probabilities
-- `styles/`, for the design tokens as CSS variables
+- `styles/`, for the design tokens as CSS variables, with their light and dark values side by side in one file
 
-Styling uses plain CSS with CSS variables (CSS modules for each component), so the brand tokens live in one place.
+Styling uses plain CSS with CSS variables (CSS modules for each component), so the brand tokens live in one place. Dark mode gives the tokens other values, and components have no dark rules of their own. A color that differs between the modes, including a tint, is always a token.
 
 Business rules live in the backend: each deal comes from the API with `is_late` and `expected_revenue`. The frontend repeats two things for a quick response: the field checks in the forms, and the usual stage probabilities, so that the deal form can show them and the pipeline can update a moved card before the server answers. The server's answer always wins.
 
@@ -328,12 +338,14 @@ The design follows the brand skill, which takes priority over general design gui
 
 #### Color tokens
 
+These are the light mode values. The dark ones are in [Dark mode colors](#dark-mode-colors).
+
 | Token | Value | Use |
 |---|---|---|
 | `--bg` | `#F0F4F5` | Page background |
 | `--panel` | `#FFFFFF` | Panels, cards, tables and dialogs. Panels and cards have no outline and a soft shadow, `0 1px 2px rgba(7,59,76,.05), 0 6px 20px rgba(7,59,76,.06)`. |
 | `--ink` | `#073B4C` Midnight | Body text and headings (10.9:1 on `--bg`) |
-| `--ink-muted` | `#5B7680` | Secondary text (4.8:1 on white) |
+| `--ink-muted` | `#536C76` | Secondary text, and the text of the Lost badge (5.6:1 on white, 5.0:1 on `--bg`, and at least 4.6:1 on tints) |
 | `--rail` | `#073B4C` Midnight | The navigation rail. Its text is Sea Mist `#CDD8DB`, and the current section is a Sea Green tint with `#5BF0C6` text. |
 | `--sea` / `--sea-text` | `#06D6A0` / `#047A5B` | Primary fills and the Save button (Midnight text) / green text |
 | `--marigold` / `--marigold-text` | `#FFC145` / `#8A5D00` | Fills / text |
@@ -352,9 +364,41 @@ Stage colors, following decision 4:
 | Won | Sea Green `#06D6A0` | Sea Green, Midnight text (6.4:1) |
 | Lost | Slate `#5B7680` | Slate, white text (4.8:1) |
 
-Stage and status badges are pills with a 15% tint of their color as the background and the darker text shade as their text. Lead is Cerulean, Qualified is Marigold and Customer is Sea Green.
+Stage and status badges are pills with a 15% tint of their color as the background and the text shade of that color as their text. In light mode the tint is mixed with white. Lead is Cerulean, Qualified is Marigold and Customer is Sea Green.
 
 In the charts, the revenue line is the deeper Sea Green `#05A57C`, deals won are Sea Green and deals lost are Cerulean. The funnel uses each stage's color.
+
+#### Dark mode colors
+
+These tokens change in dark mode. The ratios are the lowest contrast each has as text on a black panel or on the page background.
+
+| Token | Dark value | Use |
+|---|---|---|
+| `--bg` | `#04232E` | Page background, and the background of form fields |
+| `--panel` | `#000000` | Panels, cards, tables and dialogs. They have no outline and no soft shadow, so the difference in color sets them apart from the page. |
+| `--ink` | `#CDD8DB` Sea Mist | Body text and headings (11.2:1) |
+| `--ink-muted` | `#8FA6AE` | Secondary text, and the text of the Lost badge (6.4:1) |
+| `--sea-text` | `#5BF0C6` | Green text (11.4:1) |
+| `--marigold-text` | `#FFD27A` | Marigold text (11.4:1) |
+| `--coral-text` | `#FAA68C` | Coral text (8.4:1) |
+| `--cerulean-text` | `#5BC0E0` | Links and Cerulean text (7.8:1) |
+| `--raspberry-text` | `#FF8FA8` | Late and overdue text, and problems in a form (7.5:1) |
+
+These stay the same in both modes:
+
+- the brand colors as fills and chart marks, and every value in the stage colors table
+- Midnight text on Sea Green, Marigold and Coral, including the Save button and the Accountable mark, and Midnight text in the count pills on the pipeline's column headings
+- the navigation rail, apart from the toggle's icon
+- the small "Late" pill and error messages, which are white on `#C62A50` (5.4:1)
+- other short messages and chart tooltips, which have a Midnight background
+
+The rest follows from these:
+
+- **Tints** are mixed with black instead of white, at the same strengths. This covers the badges, the late and overdue cards, the key figures column and the activity icons. Text on them is still at least 6.5:1.
+- **Hover tints and quiet buttons** are a faint Sea Mist, where light mode uses a faint Midnight.
+- **Behind a dialog**, the page is covered in Midnight at 75%, so that the black dialog stands out from the black panels behind it.
+- **A lifted card, a dialog or a short message** has a soft Sea Mist glow, because a dark shadow wouldn't show.
+- **Won and Lost cards** on the pipeline are part-transparent black, so they stay quieter than the open deals.
 
 #### Type
 
@@ -364,8 +408,9 @@ In the charts, the revenue line is the deeper Sea Green `#05A57C`, deals won are
 
 #### Layout and components
 
-- **Rail:** 96 px wide, Midnight, the full height of the window. It's a dark frame around the light pages on purpose. At the top is the Accountable mark, a Sea Green rounded square. Below it are the five sections, each an icon over its full name in 10.5 px. The current section has a Sea Green tint behind it. Nothing sits at the bottom, because there are no user accounts.
+- **Rail:** 96 px wide, Midnight, the full height of the window. It's a dark frame around the light pages on purpose, and it looks the same in dark mode, where it's slightly lighter than the page. At the top is the Accountable mark, a Sea Green rounded square. Below it are the five sections, each an icon over its full name in 10.5 px. The current section has a Sea Green tint behind it. At the bottom is the dark mode toggle, which stays in view while the page scrolls.
 - **Pages:** the content area has a small uppercase line above the title (on a record page, the link back to the list) and the title or greeting itself. The dashboard, pipeline and record pages have their main actions on the right of the header. Panels are 18 px rounded with 24 px gaps between them.
+- **Dark mode toggle:** a button at the bottom of the rail, the same size and style as a section: an icon over the words "Dark mode". The icon is a moon in light mode and a sun in dark mode. It never has the Sea Green tint, which means the current section. It's in the rail because the rail is on every page, and not every page has a header.
 - **Record pages:** the details are in a 320 px panel on the left. On the right are the headline figures, the linked records and the timeline, whichever apply.
 - **Dashboard:**
   - the greeting (R-DASH-8), with "Add deal" on the right
@@ -412,16 +457,18 @@ The text follows the brand's tone: plain business English, short labels, no jarg
   - the shared table and the wording of the delete dialog
   - the form checks, and the contact picker narrowing to the organization's contacts
   - the greeting
-- **End to end (Playwright with the installed Chrome, `e2e/`)** covers each section as a salesperson would use it, that changes survive a refresh and a restart, and that the fonts load with no internet. Any error in the browser's console fails the test. Spec files run side by side against four copies of the app, each with its own database and ports, a fixed date and fresh sample data.
+  - dark mode: the default, the toggle, and remembering the choice
+  - the contrast of the text tokens in both modes, on the page, on panels and on their tints, against decision 3
+- **End to end (Playwright with the installed Chrome, `e2e/`)** covers each section as a salesperson would use it, that changes survive a refresh and a restart, that the fonts load with no internet, and that the dark mode toggle works and is remembered after a reload. Any error in the browser's console fails the test. Spec files run side by side against four copies of the app, each with its own database and ports, a fixed date and fresh sample data.
 
-Passing tests is necessary, but it isn't enough. A change that people will see is also checked by using it in a real browser, looking at each affected screen and watching the console.
+Passing tests is necessary, but it isn't enough. A change that people will see is also checked by using it in a real browser, looking at each affected screen in both modes and watching the console.
 
 ## 4. Decisions
 
 These are the choices behind the requirements, with the reasons. They're still in force. The list starts at 2 because 1, and 13 to 15, were about building the MVP and are retired.
 
 2. **Fonts are bundled.** The brand fonts come from Google Fonts, but the app must work with no internet connection. So they're bundled with the app using the `@fontsource` npm packages, and never loaded from fonts.googleapis.com.
-3. **Text uses darker shades of the brand colors.** With white text, Cerulean `#118AB2` gives 3.96:1 and Raspberry `#EF476F` gives 3.62:1, both below the 4.5:1 that small text needs. As text on white, Sea Green gives 1.89:1, Marigold 1.62:1 and Coral 2.35:1. So the brand colors are used as they are for fills, chart marks and large type, and text uses the darker shades in [Color tokens](#color-tokens), which reach at least 4.7:1. Text on Sea Green, Marigold and Coral is Midnight. White text on Cerulean or Raspberry is bold and 14 px or larger, or the darker shade is used.
+3. **Text uses darker shades of the brand colors, and lighter ones in dark mode.** With white text, Cerulean `#118AB2` gives 3.96:1 and Raspberry `#EF476F` gives 3.62:1, both below the 4.5:1 that small text needs. As text on white, Sea Green gives 1.89:1, Marigold 1.62:1 and Coral 2.35:1. So the brand colors are used as they are for fills, chart marks and large type, and text uses the darker shades in [Color tokens](#color-tokens), which reach at least 4.7:1. Text on Sea Green, Marigold and Coral is Midnight. White text on Cerulean or Raspberry is bold and 14 px or larger, or the darker shade is used. Dark mode keeps the same 4.5:1 minimum for small text. There, Cerulean gives only 4.1:1 on the page background, and the darker shades would be too dark to read, so text uses the lighter shades in [Dark mode colors](#dark-mode-colors).
 4. **Raspberry is kept for alerts, not stages.** There are six stages but five brand colors, and if Raspberry colored a stage, a late deal would look the same as a deal at that stage. So:
    - The four open stages use Cerulean (New), Marigold (Qualified), Coral (Proposal) and a deeper Sea Green (Negotiation).
    - Won uses Sea Green.
@@ -437,3 +484,8 @@ These are the choices behind the requirements, with the reasons. They're still i
 10. **"Today" is the user's.** All dates are calendar dates with no time zone, and "today" is the local date of the computer, worked out in the browser. Activity times (`occurred_at`) are stored as local date-times.
 11. **How money is shown.** Amounts are shown in whole dollars, as `$48,500`, though cents are stored. Large figures of a million or more use a short form such as `$1.2M`. Tight places, such as the pipeline's column headings and the chart's axis, also use `$48.5k`. Shortened headline figures and column headings show the full amount on hover. The form field is labeled "Value (USD)".
 12. **Sorting, searching and paging run in the browser.** Each list is loaded whole, and TanStack Table sorts, filters and pages it. At today's size, that's simpler and faster than doing it on the server. If the data grows past a few thousand rows, this should move to the API.
+
+Numbers 13 to 15 are retired, so the list carries on from 16.
+
+16. **Dark mode is the user's choice, kept in the browser.** The app doesn't follow the computer's own setting, so it looks the same as it always has until someone uses the toggle. The choice is about a screen, not about the business, so it's kept in the browser's local storage and not in the database. That also lets the page read it before it draws anything, which avoids a flash of light mode.
+17. **Dark panels are black, and darker than the page.** Many dark designs make panels lighter than the page. The brand asks for black panels on `#04232E`, so Accountable does that. The two are close (1.3:1), so panels are told apart by their shape, spacing and contents too, and nothing depends on seeing the edge alone.
