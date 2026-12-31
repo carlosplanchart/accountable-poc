@@ -10,8 +10,8 @@
 /* White text this small needs the darker shade of Raspberry (decision 3). */
 .late {
   padding: 2px 8px;
-  background: var(--raspberry-text);
-  color: #fff;
+  background: var(--alert-fill);
+  color: var(--white);
   font-size: 11px;
   font-weight: 700;
 }

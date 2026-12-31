@@ -19,7 +19,10 @@ export function StatusBadge({ status }: { status: ContactStatus }) {
 
 function Pill({ name, color, text }: { name: string; color: string; text: string }) {
   return (
-    <span className={styles.pill} style={{ background: `color-mix(in srgb, ${color} 15%, white)`, color: text }}>
+    <span
+      className={styles.pill}
+      style={{ background: `color-mix(in srgb, ${color} 15%, var(--tint-base))`, color: text }}
+    >
       {name}
     </span>
   );

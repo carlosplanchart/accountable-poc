@@ -34,7 +34,7 @@
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 24px;
-  background: color-mix(in srgb, var(--sea) 10%, white);
+  background: color-mix(in srgb, var(--sea) 10%, var(--tint-base));
 }
 .figures dd {
   margin-top: 4px;

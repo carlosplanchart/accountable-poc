@@ -43,11 +43,11 @@
   font: 600 12px/1.5 var(--mono);
 }
 .overdue {
-  background: color-mix(in srgb, var(--raspberry) 9%, white);
+  background: color-mix(in srgb, var(--raspberry) 9%, var(--tint-base));
   color: var(--raspberry-text);
 }
 .due {
-  background: color-mix(in srgb, var(--cerulean) 12%, white);
+  background: color-mix(in srgb, var(--cerulean) 12%, var(--tint-base));
   color: var(--cerulean-text);
 }
 .done {

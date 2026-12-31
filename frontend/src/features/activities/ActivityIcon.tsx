@@ -18,7 +18,10 @@ export function ActivityIcon({ type }: { type: Activity["type"] }) {
   return (
     <span
       className={styles.icon}
-      style={{ background: `color-mix(in srgb, var(${color}) ${tint}%, white)`, color: `var(${color}-text)` }}
+      style={{
+        background: `color-mix(in srgb, var(${color}) ${tint}%, var(--tint-base))`,
+        color: `var(${color}-text)`,
+      }}
       title={name}
     >
       <Icon size={14} strokeWidth={2} aria-label={name} />

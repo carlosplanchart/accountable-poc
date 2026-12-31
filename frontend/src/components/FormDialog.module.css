@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(7, 59, 76, 0.45);
+  background: var(--backdrop);
   animation: fade 0.12s;
 }
 .dialog {
@@ -71,7 +71,7 @@
 .field :is(input, select, textarea):focus {
   outline: none;
   border-color: var(--cerulean);
-  background: #fff;
+  background: var(--panel);
 }
 .field :is(input, select, textarea)[aria-invalid="true"] {
   border-color: var(--raspberry);

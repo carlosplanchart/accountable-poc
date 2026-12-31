@@ -116,18 +116,23 @@ ul {
 .btn:hover:not(:disabled) {
   filter: brightness(0.96);
 }
+/* Black can't darken, so dark mode lays a lighter tint over these */
+.btn:hover:not(:disabled, .btn-primary, .btn-danger) {
+  background-image: linear-gradient(var(--hover-button), var(--hover-button));
+}
 .btn-primary {
   background: var(--sea);
+  color: var(--midnight);
   box-shadow: none;
 }
 .btn-danger {
   background: var(--raspberry);
-  color: #fff;
+  color: var(--white);
   font-weight: 700;
   box-shadow: none;
 }
 .btn-quiet {
-  background: rgba(7, 59, 76, 0.06);
+  background: var(--quiet);
   box-shadow: none;
 }
 .btn-small {
@@ -144,11 +149,11 @@ ul {
   color: var(--ink-muted);
 }
 .icon-btn:hover {
-  background: rgba(7, 59, 76, 0.08);
+  background: var(--hover);
   color: var(--ink);
 }
 .icon-btn-danger:hover {
-  background: rgba(239, 71, 111, 0.12);
+  background: var(--hover-danger);
   color: var(--raspberry-text);
 }
 

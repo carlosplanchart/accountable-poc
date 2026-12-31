@@ -1,13 +1,21 @@
-/* The brand's colors, shadows and corners (spec 3.5). Everything else uses these. */
+/* The brand's colors, shadows and corners (spec 3.5). Everything else uses these.
+   The light values come first. The dark ones are at the end. */
 :root {
   --bg: #f0f4f5;
   --panel: #ffffff;
   --ink: #073b4c;
-  --ink-muted: #5b7680;
+  --ink-muted: #536c76;
   --line: #e3eaec;
+
+  /* The same in both modes: text on bright fills, and the background of messages and tooltips */
+  --midnight: #073b4c;
   --mist: #cdd8db;
-  --rail: #073b4c;
+  --white: #ffffff;
+
+  --rail: var(--midnight);
+  --rail-hover: rgba(255, 255, 255, 0.07);
   --rail-current: #5bf0c6;
+  --rail-current-tint: rgba(6, 214, 160, 0.18);
 
   --sea: #06d6a0;
   --sea-text: #047a5b;
@@ -19,32 +27,48 @@
   --cerulean-text: #0d6e8f;
   --raspberry: #ef476f;
   --raspberry-text: #c62a50;
+  /* Under small white text, which needs a darker shade than Raspberry (decision 3) */
+  --alert-fill: #c62a50;
+
+  /* What a color is mixed with to make a tint */
+  --tint-base: #ffffff;
+  --late-card: #fff3f6;
+  --quiet-card: rgba(255, 255, 255, 0.65);
+  --count-pill: rgba(255, 255, 255, 0.6);
+  --faint: rgba(7, 59, 76, 0.04);
+  --quiet: rgba(7, 59, 76, 0.06);
+  --hover: rgba(7, 59, 76, 0.08);
+  --hover-button: transparent; /* over a plain button, which also darkens */
+  --hover-row: rgba(17, 138, 178, 0.05);
+  --hover-danger: rgba(239, 71, 111, 0.12);
+  --checkbox-line: #b7c6cb;
+  --backdrop: rgba(7, 59, 76, 0.45);
 
   /* Stages: a mark (charts, bars, dots), a filled heading with its text, and text on a tint */
   --stage-new: var(--cerulean);
   --stage-new-fill: #0d6e8f;
-  --stage-new-on: #ffffff;
+  --stage-new-on: var(--white);
   --stage-new-text: var(--cerulean-text);
   --stage-qualified: var(--marigold);
   --stage-qualified-fill: var(--marigold);
-  --stage-qualified-on: var(--ink);
+  --stage-qualified-on: var(--midnight);
   --stage-qualified-text: var(--marigold-text);
   --stage-proposal: var(--coral);
   --stage-proposal-fill: var(--coral);
-  --stage-proposal-on: var(--ink);
+  --stage-proposal-on: var(--midnight);
   --stage-proposal-text: var(--coral-text);
   --stage-negotiation: #05a57c;
   --stage-negotiation-fill: #047a5b;
-  --stage-negotiation-on: #ffffff;
+  --stage-negotiation-on: var(--white);
   --stage-negotiation-text: var(--sea-text);
   --stage-won: var(--sea);
   --stage-won-fill: var(--sea);
-  --stage-won-on: var(--ink);
+  --stage-won-on: var(--midnight);
   --stage-won-text: var(--sea-text);
   --stage-lost: #5b7680;
   --stage-lost-fill: #5b7680;
-  --stage-lost-on: #ffffff;
-  --stage-lost-text: #5b7680;
+  --stage-lost-on: var(--white);
+  --stage-lost-text: var(--ink-muted);
 
   --shadow: 0 1px 2px rgba(7, 59, 76, 0.05), 0 6px 20px rgba(7, 59, 76, 0.06);
   --shadow-lifted: 0 18px 36px rgba(7, 59, 76, 0.2);
@@ -55,4 +79,36 @@
   --sans: "Instrument Sans", system-ui, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+
+  --bg: #04232e;
+  --panel: #000000;
+  --ink: #cdd8db;
+  --ink-muted: #8fa6ae;
+  --line: #1a353f;
+
+  --sea-text: #5bf0c6;
+  --marigold-text: #ffd27a;
+  --coral-text: #faa68c;
+  --cerulean-text: #5bc0e0;
+  --raspberry-text: #ff8fa8;
+
+  --tint-base: #000000;
+  --late-card: color-mix(in srgb, var(--raspberry) 8%, var(--tint-base));
+  --quiet-card: rgba(0, 0, 0, 0.5);
+  --faint: rgba(205, 216, 219, 0.05);
+  --quiet: rgba(205, 216, 219, 0.1);
+  --hover: rgba(205, 216, 219, 0.14);
+  --hover-button: rgba(205, 216, 219, 0.14);
+  --hover-row: rgba(205, 216, 219, 0.07);
+  --hover-danger: rgba(239, 71, 111, 0.2);
+  --checkbox-line: #5b7680;
+  --backdrop: rgba(7, 59, 76, 0.75);
+
+  /* A dark shadow wouldn't show, so lifted things glow instead */
+  --shadow: none;
+  --shadow-lifted: 0 0 36px rgba(205, 216, 219, 0.2);
 }

@@ -59,12 +59,12 @@ export function RevenueChart({ monthly, total }: { monthly: Month[]; total: numb
                   cx={cx}
                   cy={cy}
                   r={index === monthly.length - 1 ? 5 : 3.2}
-                  fill="#fff"
+                  fill="var(--panel)"
                   stroke="var(--stage-negotiation)"
                   strokeWidth={2.2}
                 />
               )}
-              activeDot={{ r: 5.5, fill: "#fff", stroke: "var(--stage-negotiation)", strokeWidth: 2.5 }}
+              activeDot={{ r: 5.5, fill: "var(--panel)", stroke: "var(--stage-negotiation)", strokeWidth: 2.5 }}
               animationDuration={500}
             />
           </AreaChart>

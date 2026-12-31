@@ -1,6 +1,7 @@
 import { DollarSign, LayoutDashboard, Users } from "lucide-react";
 import { NavLink } from "react-router";
 import { OrganizationsIcon, PipelineIcon } from "./icons";
+import { ModeToggle } from "./ModeToggle";
 import styles from "./Rail.module.css";
 
 const SECTIONS = [
@@ -24,6 +25,7 @@ export function Rail() {
             {name}
           </NavLink>
         ))}
+        <ModeToggle className={`${styles.item} ${styles.toggle}`} />
       </div>
     </nav>
   );

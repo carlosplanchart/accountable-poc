@@ -78,7 +78,7 @@
   cursor: pointer;
 }
 .table tbody tr:hover td {
-  background: rgba(17, 138, 178, 0.05);
+  background: var(--hover-row);
 }
 .table tbody td:first-child a {
   color: var(--ink);

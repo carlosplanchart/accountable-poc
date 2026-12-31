@@ -7,6 +7,16 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2306D6A0'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='20' fill='%23073B4C'%3EA%3C/text%3E%3C/svg%3E"
     />
+    <!-- Linked here, not imported by the app, so that the page has its colors before the app has loaded -->
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <script>
+      // Sets the remembered mode before anything is drawn. src/lib/mode.ts stores it.
+      try {
+        if (localStorage.getItem("accountable-mode") === "dark") document.documentElement.dataset.mode = "dark";
+      } catch {
+        // The browser refuses storage, so the page stays light.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

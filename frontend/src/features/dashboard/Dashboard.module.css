@@ -33,7 +33,7 @@
   flex-direction: column;
   gap: 22px;
   padding: 26px 28px;
-  background: color-mix(in srgb, var(--sea) 10%, white);
+  background: color-mix(in srgb, var(--sea) 10%, var(--tint-base));
 }
 .figures dt {
   font-size: 13px;
@@ -75,14 +75,14 @@
 .tooltip {
   padding: 8px 12px;
   border-radius: 10px;
-  background: var(--ink);
+  background: var(--midnight);
   color: var(--mist);
   font-size: 12px;
   box-shadow: var(--shadow-lifted);
 }
 .tooltip strong {
   font: 600 13px/1.5 var(--mono);
-  color: #fff;
+  color: var(--white);
 }
 .legend {
   display: flex;
@@ -188,7 +188,7 @@
   background: var(--bg);
 }
 .followUps .overdue {
-  background: color-mix(in srgb, var(--raspberry) 8%, white);
+  background: color-mix(in srgb, var(--raspberry) 8%, var(--tint-base));
 }
 .followUps li > div {
   min-width: 0;
@@ -209,14 +209,14 @@
   width: 18px;
   height: 18px;
   margin-top: 1px;
-  border: 1.6px solid #b7c6cb;
+  border: 1.6px solid var(--checkbox-line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--panel);
   cursor: pointer;
 }
 .followUps input:hover {
   border-color: var(--sea-text);
-  background: color-mix(in srgb, var(--sea) 30%, white);
+  background: color-mix(in srgb, var(--sea) 30%, var(--tint-base));
 }
 .due {
   margin-top: 4px;
