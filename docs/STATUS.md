@@ -40,6 +40,7 @@ The MVP is built, following `docs/changes/mvp/plan.md`. `docs/spec.md` describes
 - **2027-01-01: Harness improved after dark mode.** The review found updates to docs that the plan promised and the change left out. `AGENTS.md` now says to compare a change with its plan before calling it finished, and `docs/IMPROVE.md` keeps a list of mistakes seen once, so that a second one is noticed.
 - **2027-01-01: Subagents added.** `.claude/agents/` has two, both on Sonnet: `reviewer`, which reviews a branch or a commit against `docs/REVIEW.md`, and `ui-check`, which checks the running app in the browser against the brand skill and the spec. A hook, `.claude/hooks/reviewer-read-only.mjs`, lets the reviewer run only commands that read.
 - **2027-01-01: Fixes from the subagents' first run.** `docs/spec.md` now has the dark divider and checkbox colors, and says when a follow-up's date leaves out the year. Dark mode has its entry above. `AGENTS.md` says to check a plan against the content of the diff, not just the file list. Hovering over the "Deals won and lost" chart no longer draws the chart library's gray outline.
+- **2027-01-01: CI leaves out the end-to-end tests.** `.github/workflows/ci.yml` now runs `npm run check:quick` instead of `npm run check`, and no longer uploads a Playwright report. The end-to-end tests run only locally, with `npm run check` or `npm run test:e2e`.
 
 ## Decisions made while building
 
@@ -50,7 +51,7 @@ The spec left these open, or the tools forced them:
 - **"Best month"** in the greeting needs this month to beat every other month. A tie doesn't count.
 - **The probability field** is sent to the API only when it was typed in. That's how the backend tells "set by hand" from "not touched" (decision 7).
 - **The Late pill** uses the darker Raspberry, because its white text is small (decision 3).
-- **The end-to-end tests** use four copies of the app, on ports 8001 to 8004 and 5174 to 5177, so that spec files run side by side. The restart test uses port 8030. The plan had one copy. On CI there are two copies and a longer time limit, because the runner has fewer CPUs.
+- **The end-to-end tests** use four copies of the app, on ports 8001 to 8004 and 5174 to 5177, so that spec files run side by side. The restart test uses port 8030. The plan had one copy. The CI workflow doesn't run them. If they run on CI again, they use two copies and a longer time limit, because the runner has fewer CPUs.
 - **TypeScript stays on 5.9**, because `openapi-typescript` doesn't support 7 yet.
 - **Radix's DropdownMenu was left out**, because nothing needed a menu.
 

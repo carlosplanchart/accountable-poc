@@ -21,7 +21,7 @@ export default defineConfig({
   workers: WORKERS,
   fullyParallel: false,
   timeout: process.env.CI ? 120_000 : 30_000, // GitHub's runner is slower
-  // CI uploads the HTML report when the checks fail.
+  // The CI workflow doesn't run these tests. If they run on CI, they also write an HTML report.
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
     // Playwright gives each worker its number before the worker reads this file.

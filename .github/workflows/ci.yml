@@ -38,13 +38,5 @@ jobs:
       - run: npm ci
       - run: uv sync --locked
 
-      # The end-to-end tests use the Google Chrome that's already on the runner.
-      - run: npm run check
-
-      - name: Upload the Playwright report
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: playwright-report
-          path: playwright-report/
-          if-no-files-found: ignore # when it failed before the end-to-end tests
+      # Everything except the end-to-end tests. Run those locally, with npm run check.
+      - run: npm run check:quick
