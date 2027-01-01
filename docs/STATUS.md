@@ -36,6 +36,7 @@ The MVP is built, following `docs/changes/mvp/plan.md`. `docs/spec.md` describes
 - **2026-12-28: Hooks added.** A lefthook pre-commit hook formats the staged files, then runs lint, types and gitleaks. Two Claude Code hooks run `npm run check:quick` at the end of a turn, sending a failure back once, and block edits to `.env`. Each was tested in a scratch clone, with real commits and a real Claude Code session.
 - **2026-12-28: CI added.** `.github/workflows/ci.yml` scans for secrets, then runs `npm run check`, on every push to any branch. If it fails, the Playwright report is uploaded to the run.
 - **2026-12-28: `docs/IMPROVE.md` added.** It sets out how to improve the harness at Deploy, and `AGENTS.md` says when to follow it.
+- **2027-01-01: Harness improved after dark mode.** The review found updates to docs that the plan promised and the change left out. `AGENTS.md` now says to compare a change with its plan before calling it finished, and `docs/IMPROVE.md` keeps a list of mistakes seen once, so that a second one is noticed.
 
 ## Decisions made while building
 

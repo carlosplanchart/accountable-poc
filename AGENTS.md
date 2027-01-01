@@ -17,6 +17,8 @@ When a change alters the product, update `docs/spec.md` in the same change
 
 Update `docs/STATUS.md` when you finish a piece of work
 
+Before you call a change finished, compare `git diff main --stat` and `git status` with its `plan.md`. Everything the plan promises must be there, including each update to a doc. If you built something the plan doesn't mention, add it to the plan
+
 At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md`
 
 ## Testing
