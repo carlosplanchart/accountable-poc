@@ -17,7 +17,7 @@ When a change alters the product, update `docs/spec.md` in the same change
 
 Update `docs/STATUS.md` when you finish a piece of work
 
-Before you call a change finished, compare `git diff main --stat` and `git status` with its `plan.md`. Everything the plan promises must be there, including each update to a doc. If you built something the plan doesn't mention, add it to the plan
+Before you call a change finished, compare `git diff main` and `git status` with its `plan.md`. Check each thing the plan promises against the content of the diff, not just the list of changed files, including each update to a doc. If you built something the plan doesn't mention, add it to the plan
 
 At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md`
 
@@ -32,6 +32,7 @@ Hooks run some of this for you. Don't bypass them, such as with `git commit --no
 - Before each commit, lefthook (`lefthook.yml`) formats the staged files, then runs lint, types and gitleaks
 - When Claude Code finishes a turn, `.claude/hooks/check-on-stop.mjs` runs `npm run check:quick` and sends a failure back once
 - `.claude/hooks/protect-env.mjs` blocks Claude Code from editing `.env`. Ask the user to make the change
+- `.claude/hooks/reviewer-read-only.mjs` lets the `reviewer` subagent run only commands that read
 
 `npm test` runs every test and fails if any fail, or if the unit tests of the frontend or the backend cover less than 65% of the code: the frontend unit tests (Vitest, after a type check), the backend unit tests (pytest) and the end-to-end tests (Playwright). Fix failures; don't skip or delete tests to make it pass.
 

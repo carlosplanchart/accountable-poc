@@ -46,7 +46,7 @@ export function WonLostChart({ monthly }: { monthly: Month[] }) {
               {...AXIS}
             />
             <Tooltip
-              cursor={{ fill: "var(--bg)" }}
+              cursor={{ fill: "var(--bg)", stroke: "none" }}
               content={({ active, payload }) => {
                 const month = payload?.[0]?.payload as Month | undefined;
                 return active && month ? (

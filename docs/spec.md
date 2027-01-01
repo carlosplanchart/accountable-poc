@@ -370,7 +370,7 @@ In the charts, the revenue line is the deeper Sea Green `#05A57C`, deals won are
 
 #### Dark mode colors
 
-These tokens change in dark mode. The ratios are the lowest contrast each has as text on a black panel or on the page background.
+These tokens change in dark mode. The ratios are the lowest contrast each text color has on a black panel or on the page background.
 
 | Token | Dark value | Use |
 |---|---|---|
@@ -383,6 +383,8 @@ These tokens change in dark mode. The ratios are the lowest contrast each has as
 | `--coral-text` | `#FAA68C` | Coral text (8.4:1) |
 | `--cerulean-text` | `#5BC0E0` | Links and Cerulean text (7.8:1) |
 | `--raspberry-text` | `#FF8FA8` | Late and overdue text, and problems in a form (7.5:1) |
+| `--line` | `#1A353F` | Divider lines |
+| `--checkbox-line` | `#5B7680` | Checkbox outlines |
 
 These stay the same in both modes:
 
@@ -438,7 +440,7 @@ The text follows the brand's tone: plain business English, short labels, no jarg
 - **Money:** always shown with its currency, such as `$48,500` (decision 11).
 - **Dates in tables and on cards:** `12 Jan 2027`.
 - **When something happened:** "2 hours ago", "Yesterday" or "3 days ago", and the date after a week. The exact date and time is shown on hover.
-- **When a follow-up is due:** "Today", "Tomorrow" or the date.
+- **When a follow-up is due:** "Today", "Tomorrow" or the date. The date leaves out the year, as in `12 Jan`, when it's in the current year or less than 60 days away, before or after today. Otherwise it's `12 Jan 2027`. This applies on cards too.
 
 ### 3.6 Testing
 
